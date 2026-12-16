@@ -1,0 +1,58 @@
+---
+title: Connect your mail server
+description: Connect your Stalwart mail server to your JifoMail workspace.
+---
+
+Connect your organization's Stalwart mail server before users sign in to JifoMail. You need the server's public HTTPS address and help from the person who administers Stalwart.
+
+## Before you begin
+
+Make sure that:
+
+- You have administrator access to your JifoMail workspace.
+- Your Stalwart server is reachable from the public internet over HTTPS.
+- JMAP is enabled on the server.
+- You can ask your Stalwart administrator to configure an OAuth client.
+
+Do not enter an SMTP address or a mail user's webmail address here. JifoMail needs the base URL of the Stalwart server that provides JMAP.
+
+## Add the mail server URL
+
+1. Sign in to your JifoMail workspace.
+2. Open **Mail Server** from the navigation or choose **Add Mail Server** on the Dashboard.
+3. Enter the public HTTPS URL of your Stalwart server, for example `https://mail.example.com`.
+4. Select **Verify JMAP**.
+5. Wait for the verification result. If it succeeds, select **Save**.
+
+The Dashboard should now show the mail server URL as **Configured**. Each JifoMail workspace connects to one mail server.
+
+If verification fails, check the URL for typing errors, confirm that it opens over HTTPS, and ask your server administrator to confirm that JMAP is enabled and reachable.
+
+## Configure sign-in with OAuth
+
+Connecting JMAP is not the only setup required for users to sign in. JifoMail also needs an OAuth client configured on your Stalwart server.
+
+1. Open **Mail Server** in your JifoMail dashboard.
+2. Find the **OAuth Client** section.
+3. Copy the **Client ID** and every **Redirect URI** displayed there.
+4. Ask your Stalwart administrator to create or update an OAuth client using those exact values.
+5. Leave **Client Secret** empty; JifoMail indicates that a secret is not required.
+6. Return to JifoMail and select **Verify** in the OAuth Client section.
+
+The OAuth client must include the redirect URI for the hostname your users will use. If you add or change a custom hostname later, revisit this section and make sure the new redirect URI is also configured on Stalwart.
+
+Webmail sign-in will not work until the OAuth client is configured and verified.
+
+## Optional: Configure a public account
+
+The **Public Account** section is optional. It is intended for features that need access to a public account on your mail server, such as public Drive sharing.
+
+Only configure it when you have been given the required account ID, email address, and API key by your mail server administrator. All three values must be provided together. Keep the API key private.
+
+## Troubleshooting
+
+- **JMAP verification fails:** confirm the URL is a publicly reachable HTTPS address and JMAP is enabled.
+- **OAuth verification fails:** compare the Client ID and Redirect URIs in JifoMail with the OAuth client on Stalwart. Make sure the URI matches the hostname users will open.
+- **Users cannot sign in:** check both the JMAP connection and OAuth verification status. Ask your Stalwart administrator to review the server-side configuration.
+
+For issues you cannot resolve, see [Contact support](/help/contact-support/).

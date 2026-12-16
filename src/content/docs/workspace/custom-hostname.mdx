@@ -1,0 +1,54 @@
+---
+title: Use a custom webmail hostname
+description: Point your own domain to the JifoMail webmail address.
+---
+
+Every workspace has a JifoMail hostname that works without additional DNS setup. You can optionally use a hostname under your own domain, such as `webmail.example.com`.
+
+You need access to the DNS settings for the domain. If someone else manages your DNS, ask them to create the record for you.
+
+## Find your default hostname
+
+1. Sign in to your JifoMail workspace.
+2. Open **Webmail**.
+3. Find the system **Hostname** field and copy its value. This is the target for your DNS record.
+
+The system hostname is managed by JifoMail. You cannot edit it.
+
+## Add your custom hostname
+
+1. In **Webmail Settings**, find **Custom Hostname** and select **Add Custom Hostname**.
+2. Enter the hostname you want users to visit, for example `webmail.example.com`.
+3. JifoMail displays the DNS record values. Keep this page open so you can copy the target exactly.
+4. At your DNS provider, create a **CNAME** record:
+   - **Type:** CNAME
+   - **Host/Name:** the custom hostname you entered (your provider may ask only for the subdomain, such as `webmail`).
+   - **Target/Value:** the default hostname displayed by JifoMail.
+5. Save the DNS record at your provider.
+6. Return to JifoMail and select **Verify DNS**.
+7. When the record is verified, select **Save**.
+
+Do not guess the CNAME target. Use the exact value shown in your workspace.
+
+## DNS and SSL
+
+DNS changes may take a few minutes or, depending on your provider and DNS caching, a few hours to become visible. If verification fails immediately after creating the record, wait and try again.
+
+JifoMail automatically provisions an SSL certificate for a saved custom hostname at no additional charge. Allow time for DNS and certificate provisioning before sharing the address with users.
+
+## Change or remove a custom hostname
+
+To change it, open **Webmail Settings**, select **Edit** beside Custom Hostname, update the hostname and complete DNS verification again.
+
+To remove it, select **Delete** and confirm. This immediately unlinks the custom hostname from your JifoMail workspace. Users can continue using the system hostname.
+
+If you use a custom hostname for webmail sign-in, also check the OAuth Redirect URIs on the [Mail Server settings page](/workspace/connect-mail-server/) and make sure the custom hostname is registered on Stalwart.
+
+## Troubleshooting
+
+- Confirm that the CNAME record is created for the exact hostname you entered.
+- Confirm that its target matches the default hostname shown in JifoMail.
+- Check that no conflicting DNS record exists for the same hostname.
+- Allow time for DNS changes to propagate, then select **Verify DNS** again.
+
+If verification continues to fail, contact your DNS provider or [JifoMail support](/help/contact-support/).

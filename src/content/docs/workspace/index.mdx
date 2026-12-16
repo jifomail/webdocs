@@ -1,18 +1,34 @@
 ---
 title: Workspace
-description: Manage the JifoMail workspace used by your organization.
+description: Set up and manage the JifoMail workspace for your organization.
 ---
 
-A workspace is your organization's JifoMail environment. Workspace owners use it to configure the connection to their mail server and manage the options available to workspace members.
+Your JifoMail workspace connects your Stalwart mail server to the webmail service your users access. Workspace owners can configure the connection, choose a webmail hostname, customize the webmail identity, and review the users associated with the workspace.
 
-## Workspace setup
+## Set up your workspace
 
-The initial setup may involve:
+Complete these steps before inviting users to sign in:
 
-1. Connecting the workspace to your organization's Stalwart mail server.
-2. Verifying that the connection works with an authorized mail account.
-3. Choosing a webmail hostname.
-4. Configuring branding options, if available on your plan.
-5. Giving the intended users access to the workspace.
+1. [Connect your Stalwart mail server](./connect-mail-server/) using its public HTTPS address.
+2. Configure and verify the OAuth client on Stalwart so users can sign in.
+3. [Choose a custom webmail hostname](./custom-hostname/) if you want users to visit your own domain.
+4. [Customize webmail branding](./branding/) with your organization's name and visual identity, if needed.
+5. [Review workspace users](./manage-users/) after their mail accounts are available on Stalwart.
 
-Some steps require help from the administrator of your mail server or DNS provider. Detailed walkthroughs will be added as each setup flow is documented.
+Some steps require help from your mail server or DNS administrator.
+
+## Workspace areas
+
+| Area | What you can do |
+| --- | --- |
+| **Dashboard** | Review your account, mail server connection, webmail hostname, and workspace summary. |
+| **Mail Server** | Set the Stalwart URL, verify JMAP, and review OAuth sign-in configuration. |
+| **Webmail** | Set a custom hostname and customize the webmail name, logo, favicon, and allowed domains. |
+| **Users** | Review associated mail users and their recent sign-in activity. |
+
+## Important responsibilities
+
+- Your organization remains responsible for its Stalwart mail server, mail accounts, and mailbox settings.
+- JifoMail hosts the webmail applications and provides the workspace settings described in this section.
+- Create and manage mail accounts on Stalwart. The JifoMail Users page is for reviewing associated users; it is not a replacement for mail server administration.
+- Keep OAuth settings in sync whenever you change the hostname users use to access webmail.
