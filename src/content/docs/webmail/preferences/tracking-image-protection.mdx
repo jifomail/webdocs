@@ -1,0 +1,32 @@
+---
+title: Block tracking images
+description: Understand email tracking pixels and how JifoMail identifies tracking images.
+---
+
+Some senders include tiny or hidden images in HTML email. These are commonly called **tracking pixels** or **web beacons**. When the email client requests the image from an external server, that server may record that the message was opened. Depending on the tracking service and request, it may also collect technical information such as the request time and the network address.
+
+Tracking images are not always visibly apparent in the message. A common example is a transparent image sized at 1 × 1 pixel, but known tracking services can also use images with ordinary dimensions.
+
+## How JifoMail identifies tracking images
+
+JifoMail analyzes image references in the email content and identifies potential trackers using signals such as:
+
+- **Pixel-sized images** — images whose declared width and height are both no larger than one pixel.
+- **Hidden images** — images with a zero width or height, or certain hidden inline styles combined with a very small dimension.
+- **Known tracking services** — image URLs matching known tracking hosts and URL patterns.
+
+The detection list is deduplicated by image URL. When a known tracking service is identified, its provider name may be shown in the message's tracking protection details.
+
+## What blocking changes
+
+When **Block Tracking Images** is enabled, JifoMail prevents detected tracking image URLs from loading in the message. This reduces the chance that opening the email sends a tracking request to those image hosts.
+
+The setting is independent of **Proxy Images**. Proxying changes how remote images are requested; tracking protection decides which identified tracking images should not load.
+
+## Detection limitations
+
+No detection method can identify every tracker. JifoMail's analysis uses image URL and image markup information available in the email. For example, an image hidden only by a CSS class may not be detected because the class's stylesheet is not evaluated by this check. A URL used both for a normal image and a tracking image may also be treated cautiously to avoid blocking a legitimate image.
+
+A message with no detected tracking images is not proof that it contains no tracking of any kind. Other techniques, such as tracked links, are outside the scope of this image protection feature.
+
+See [Review tracking image detections](./review-tracking-image-detections/) to learn how to inspect the protection status for an individual message.

@@ -1,0 +1,32 @@
+---
+title: Review tracking image detections
+description: Check tracking protection status and manage image blocking for email messages.
+---
+
+JifoMail shows a tracking protection indicator in the message actions when you open an email. The indicator summarizes whether tracking images were detected and whether blocking is enabled.
+
+## Open the protection details
+
+1. Open a message in **Mail**.
+2. Find the shield indicator in the message action area.
+3. Select the indicator to open the tracking protection details.
+
+The indicator can show the number of tracking images detected or blocked. When you open its details, JifoMail may list the image host and a reason for detection, such as **1×1 pixel**, **Hidden image**, or **Known tracker**. If several image URLs come from the same host, they are grouped together.
+
+The popup displays up to five hosts at a time. If more hosts were detected, it shows how many additional sources were found.
+
+## Understand the status
+
+- **Tracking images blocked** — tracking image URLs were detected and prevented from loading.
+- **Tracking images detected, not blocked** — potential tracking images were found, but blocking is turned off. They may have loaded and notified the sender.
+- **No tracking images detected** — the current analysis did not identify tracking images in the message. This does not guarantee that the message contains no other tracking method.
+
+## Turn blocking on or off
+
+1. Open **Mail → Settings**.
+2. Select **Privacy & Security**.
+3. Turn **Block Tracking Images** on or off.
+
+Changes are saved automatically. You can also use **Manage blocking** in the tracking protection popup to open the relevant setting.
+
+For the best available protection, keep blocking enabled and also enable [Proxy Images](./image-proxy-overview/). The two settings protect different parts of remote image loading.

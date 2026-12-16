@@ -1,0 +1,25 @@
+---
+title: Image Proxy
+description: Learn how JifoMail loads remote email images through a proxy to help protect your IP address.
+---
+
+Some email messages include images hosted on external websites. When an email client loads one of these images directly, the image host receives a network request from your device. Depending on the information available to that host, the request may reveal your IP address and approximate network location, as well as the time the image was loaded.
+
+JifoMail's **Proxy Images** setting lets remote images load through an image proxy instead of connecting directly to each image host.
+
+## How the image proxy helps
+
+When Proxy Images is enabled, JifoMail routes supported remote email images through the configured proxy. This helps prevent the external image host from receiving your device's direct IP address.
+
+The setting is useful when you want to view images in newsletters, receipts, and other HTML email while reducing the network information exposed to the image host.
+
+## What the image proxy does not do
+
+- It does not determine whether an image is a tracking pixel. Use **Block Tracking Images** for that separate protection.
+- It does not guarantee that every form of tracking in an email is prevented.
+- It does not remove the image or its original content from the message.
+- It does not make links in the email safe to open.
+
+For stronger protection, keep both **Proxy Images** and **Block Tracking Images** enabled. These controls work independently and can be managed in **Mail → Settings → Privacy & Security**.
+
+See [Configure the image proxy](./configure-image-proxy/) for the steps to change this setting.
