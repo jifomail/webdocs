@@ -3,25 +3,23 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
 export default defineConfig({
 	site: 'https://docs.jifomail.com',
 	integrations: [
 		starlight({
-			title: 'JifoMail Documentation',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+			title: 'JifoMail Help Center',
+			description: 'Guides for setting up and using JifoMail.',
+			social: [
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/jifomail/webdocs' },
+			],
 			sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					items: [{ autogenerate: { directory: 'reference' } }],
-				},
+				{ label: 'Getting started', autogenerate: { directory: 'getting-started' } },
+				{ label: 'Workspace', autogenerate: { directory: 'workspace' } },
+				{ label: 'Billing', autogenerate: { directory: 'billing' } },
+				{ label: 'Webmail', autogenerate: { directory: 'webmail' } },
+				{ label: 'Setup', autogenerate: { directory: 'setup' } },
+				{ label: 'Help', autogenerate: { directory: 'help' } },
+				{ label: 'Legal', autogenerate: { directory: 'legal' } },
 			],
 		}),
 		sitemap(),
