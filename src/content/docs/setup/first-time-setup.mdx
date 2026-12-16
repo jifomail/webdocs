@@ -1,0 +1,93 @@
+---
+title: Complete your first-time setup
+description: A step-by-step checklist for preparing your JifoMail workspace before the first user signs in.
+---
+
+This guide walks workspace owners through the recommended setup sequence. You may need to coordinate with the person who administers your Stalwart mail server and the person who manages your organization's DNS.
+
+## Before you begin
+
+Make sure you have:
+
+- Administrator access to your JifoMail workspace.
+- The public HTTPS URL of your organization's Stalwart server.
+- Access to a Stalwart administrator who can configure JMAP and OAuth.
+- Access to your domain's DNS settings if you plan to use a custom webmail hostname.
+- At least one active mail account on Stalwart for sign-in testing.
+
+Your organization manages mail accounts and mailbox settings on Stalwart. JifoMail does not create or host those mailboxes.
+
+## Step 1: Connect your Stalwart server
+
+1. Open **Mail Server** in your JifoMail workspace.
+2. Enter the public HTTPS base URL of your Stalwart server.
+3. Select **Verify JMAP**, then save the URL after verification succeeds.
+4. Confirm that the workspace shows the connection as configured.
+
+See [Connect your mail server](/workspace/connect-mail-server/) for the detailed instructions.
+
+## Step 2: Configure and verify OAuth sign-in
+
+JMAP connectivity alone does not enable user sign-in. The OAuth client on Stalwart must use the Client ID and Redirect URIs shown in your JifoMail workspace.
+
+1. Open the **OAuth Client** section on the **Mail Server** page.
+2. Copy the Client ID and all displayed Redirect URIs.
+3. Ask your Stalwart administrator to configure the OAuth client with those exact values.
+4. Return to JifoMail and verify the OAuth configuration.
+
+Do not substitute an example redirect address. If you plan to use a custom hostname, make sure its redirect URI is also configured on Stalwart.
+
+The [mail server connection guide](/workspace/connect-mail-server/) explains this process and the optional public account settings.
+
+## Step 3: Choose the webmail hostname
+
+Your workspace includes a JifoMail hostname that works without additional DNS configuration. You can keep using it or configure a hostname under your own domain.
+
+If you choose a custom hostname:
+
+1. Add the hostname in **Webmail Settings**.
+2. Create the DNS record using the exact target JifoMail displays.
+3. Verify the DNS record and save the hostname.
+4. Allow time for DNS verification and SSL certificate provisioning.
+
+See [Use a custom webmail hostname](/workspace/custom-hostname/) before changing DNS.
+
+After changing the hostname, recheck the OAuth Redirect URIs in Step 2.
+
+## Step 4: Customize your webmail identity (optional)
+
+You can set your organization's webmail name, logo, favicon, and allowed domains. These settings affect the webmail experience; they do not change mail accounts or server-side domain configuration.
+
+See [Customize webmail branding](/workspace/branding/) for the available fields.
+
+## Step 5: Prepare and review mail users
+
+Create and manage mail accounts on your Stalwart server. Then open **Users** in JifoMail to review the users associated with the workspace.
+
+Confirm that each person who needs access has an active mail account and knows which webmail hostname to use. The JifoMail Users page is for reviewing associated users; it is not where you create mailboxes or change mailbox passwords.
+
+See [View and manage workspace users](/workspace/manage-users/).
+
+## Step 6: Test the first sign-in
+
+Before sharing the webmail address with everyone:
+
+1. Open the intended webmail hostname in a browser.
+2. Sign in with an active test mail account.
+3. Confirm that the user reaches the webmail interface.
+4. Open Mail and confirm that the mailbox loads.
+5. If your workspace uses Drive, Calendar, or Contacts, check that the relevant app opens and displays the expected account data.
+
+If sign-in fails, check the JMAP and OAuth verification status, the hostname being used, and the OAuth Redirect URIs registered on Stalwart.
+
+## Setup complete
+
+Your workspace is ready for users when:
+
+- The Stalwart JMAP connection is verified.
+- The OAuth client is configured and verified.
+- The intended webmail hostname works over HTTPS.
+- The required mail accounts exist and are active on Stalwart.
+- A test user can sign in and open their mailbox.
+
+For problems you cannot resolve, use the [Help Center](/help/) to find troubleshooting guidance or contact JifoMail support.
