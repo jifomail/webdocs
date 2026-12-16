@@ -13,13 +13,34 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/jifomail/webdocs' },
 			],
 			sidebar: [
-				{ label: 'Getting started', autogenerate: { directory: 'getting-started' } },
-				{ label: 'Workspace', autogenerate: { directory: 'workspace' } },
-				{ label: 'Billing', autogenerate: { directory: 'billing' } },
-				{ label: 'Webmail', autogenerate: { directory: 'webmail' } },
-				{ label: 'Setup', autogenerate: { directory: 'setup' } },
-				{ label: 'Help', autogenerate: { directory: 'help' } },
-				{ label: 'Legal', autogenerate: { directory: 'legal' } },
+				{
+					label: 'Getting started',
+					items: [{ autogenerate: { directory: 'getting-started' } }],
+				},
+				{
+					label: 'Workspace',
+					items: [{ autogenerate: { directory: 'workspace' } }],
+				},
+				{
+					label: 'Billing',
+					items: [{ autogenerate: { directory: 'billing' } }],
+				},
+				{
+					label: 'Webmail',
+					items: [{ autogenerate: { directory: 'webmail' } }],
+				},
+				{
+					label: 'Setup',
+					items: [{ autogenerate: { directory: 'setup' } }],
+				},
+				{
+					label: 'Help',
+					items: [{ autogenerate: { directory: 'help' } }],
+				},
+				{
+					label: 'Legal',
+					items: [{ autogenerate: { directory: 'legal' } }],
+				},
 			],
 		}),
 		sitemap(),
