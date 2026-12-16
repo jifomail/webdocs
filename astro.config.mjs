@@ -59,6 +59,17 @@ export default defineConfig({
 								{ label: 'Create and edit contacts', link: '/webmail/contacts/create-and-edit-contacts/' },
 							],
 						},
+						{
+							label: 'Preferences',
+							items: [
+								{ label: 'Overview', link: '/webmail/preferences/' },
+								{ label: 'Appearance and language', link: '/webmail/preferences/appearance-and-language/' },
+								{ label: 'Composing email', link: '/webmail/preferences/composing-email/' },
+								{ label: 'Reading and privacy', link: '/webmail/preferences/reading-and-privacy/' },
+								{ label: 'Vacation responder', link: '/webmail/preferences/vacation-responder/' },
+								{ label: 'Account settings and security', link: '/webmail/preferences/account-settings-and-security/' },
+							],
+						},
 					],
 				},
 				{ label: 'Setup', items: [{ autogenerate: { directory: 'setup' } }] },
