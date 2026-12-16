@@ -1,0 +1,63 @@
+---
+title: Troubleshoot common issues
+description: Checks for common JifoMail connection, sign-in, hostname, and webmail problems.
+---
+
+Start with the checks below. If a step requires access to Stalwart or DNS, ask the relevant administrator to help.
+
+## You cannot sign in
+
+1. Confirm that you are opening the correct webmail hostname for your workspace.
+2. Check that your mail account exists and is active on your organization's Stalwart server.
+3. Ask your workspace owner to check that the JMAP connection is verified.
+4. Ask your Stalwart administrator to confirm that the OAuth client is configured with the Client ID and Redirect URIs shown in JifoMail.
+5. If a custom hostname was recently added or changed, confirm that its OAuth Redirect URI is registered on Stalwart.
+
+See [Connect your mail server](/workspace/connect-mail-server/) and [Use a custom webmail hostname](/workspace/custom-hostname/).
+
+## The workspace cannot verify the mail server
+
+- Check that the URL is the public HTTPS base URL of the Stalwart server, not an SMTP hostname or an individual user's email address.
+- Confirm that the server is reachable from the public internet.
+- Ask the Stalwart administrator to confirm that JMAP is enabled and available at that address.
+- Correct any URL errors and try verification again.
+
+For the full procedure, see [Connect your mail server](/workspace/connect-mail-server/).
+
+## OAuth verification fails
+
+- Compare the Client ID in JifoMail with the OAuth client configured on Stalwart.
+- Make sure every Redirect URI displayed by JifoMail is registered exactly as shown.
+- If users access webmail through a custom hostname, confirm that the matching redirect URI is registered too.
+- Ask the Stalwart administrator to review the server-side OAuth configuration.
+
+Do not replace the displayed values with example URLs.
+
+## A custom hostname does not work
+
+1. Confirm that the DNS record uses the exact target displayed in your JifoMail workspace.
+2. Check that the record is created for the hostname you entered.
+3. Look for conflicting DNS records for the same hostname.
+4. Allow time for DNS changes to become visible, then run DNS verification again.
+5. After verification, allow time for SSL certificate provisioning.
+
+See [Use a custom webmail hostname](/workspace/custom-hostname/).
+
+## Webmail opens, but an app or mailbox does not load
+
+- Reload the page and try again.
+- Check whether the problem affects one app, one user, or all users.
+- Ask your mail server administrator to confirm that the Stalwart server is available and that the affected account is active.
+- If the issue persists, note the app, action, approximate time, and any error message before contacting support.
+
+## A logo or favicon is not displayed
+
+Check that the URL is correct, uses HTTP or HTTPS, and can be opened by a browser without signing in to another service. Confirm that the image format is supported by the browser.
+
+See [Customize webmail branding](/workspace/branding/).
+
+## When to contact support
+
+If the checks above do not resolve the issue, [contact JifoMail support](/help/contact-support/). Include the affected workspace, app, time and time zone, steps to reproduce the issue, and any non-sensitive error message.
+
+Never send passwords, API keys, OAuth client secrets, recovery codes, or other credentials.

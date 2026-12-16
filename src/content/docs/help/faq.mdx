@@ -1,0 +1,48 @@
+---
+title: Frequently asked questions
+description: Answers to common questions about JifoMail, mail servers, workspaces, and webmail access.
+---
+
+## What is JifoMail?
+
+JifoMail is a hosted webmail service that provides web applications for a Stalwart mail server managed by your organization. It brings Mail, Drive, Calendar, and Contacts together in one webmail experience.
+
+## Does JifoMail host my mailbox or mail server?
+
+No. Your organization provides and manages its own Stalwart mail server and mail accounts. JifoMail hosts the webmail applications that connect to that server. Mailbox data and server-side account settings remain under your organization's mail server.
+
+## Who creates mail accounts and changes mailbox passwords?
+
+Your Stalwart mail server administrator. The Users area in the JifoMail workspace lets workspace owners review users associated with the service; it is not a replacement for Stalwart account administration.
+
+## Why do I need both JMAP and OAuth configured?
+
+JMAP provides the connection used by the webmail applications to access mail services. OAuth is used for user sign-in. The mail server connection and OAuth client must both be configured and verified before users can sign in successfully.
+
+See [Connect your mail server](/workspace/connect-mail-server/).
+
+## Can I use my own webmail domain?
+
+Yes. A workspace can use its JifoMail-provided hostname or, if supported in its settings, a custom hostname under your own domain. A custom hostname requires a DNS record and verification. See [Use a custom webmail hostname](/workspace/custom-hostname/).
+
+## Does changing the webmail hostname change my email address?
+
+No. The webmail hostname is the address users open in their browsers. It does not change the email addresses or domain configuration of mail accounts on Stalwart.
+
+## Why can't I sign in?
+
+Check that you are using the correct workspace hostname and that your mail account is active on Stalwart. The workspace owner should also confirm that the JMAP connection and OAuth client are verified. See [Troubleshoot common issues](/help/troubleshooting/).
+
+## Where do I manage my subscription?
+
+Workspace owners can use the Billing area of their JifoMail workspace to review the plan, mailbox capacity, orders, and subscription options. See the [Billing documentation](/billing/).
+
+## Who should I contact about a mailbox quota or server policy?
+
+Contact your organization's Stalwart administrator. JifoMail does not control the mailbox quota or server-side policies configured on your mail server. Your JifoMail subscription may define service limits separately; check your current plan details in the workspace.
+
+## What information should I send when reporting a problem?
+
+Include the affected workspace, app, a brief description of what you expected and what happened, the approximate time and time zone, and any non-sensitive error message. See [Contact support](/help/contact-support/).
+
+Do not include passwords, API keys, OAuth secrets, recovery codes, or private message contents unless support specifically provides a secure method and asks for them.
