@@ -13,31 +13,73 @@ hero:
       icon: open-book
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 JifoMail provides a hosted webmail experience for your Stalwart mail server. This help center explains the steps workspace owners and members need to configure the service and use its applications.
 
-## Find what you need
+## Getting started
 
 <CardGrid>
-  <Card title="Getting started" icon="rocket" href="/getting-started/">
-    Understand JifoMail and prepare to set up your workspace.
-  </Card>
-  <Card title="Workspace" icon="settings" href="/workspace/">
-    Learn about workspace settings, connecting your mail server, and managing access.
-  </Card>
-  <Card title="Billing" icon="credit-card" href="/billing/">
-    Understand plans, mailbox licenses, storage limits, payments, and subscriptions.
-  </Card>
-  <Card title="Webmail" icon="mail" href="/webmail/">
-    Learn to use Mail, Drive, Calendar, and Contacts.
-  </Card>
-  <Card title="Setup" icon="wrench" href="/setup/">
-    Review connection and domain requirements before configuring your service.
-  </Card>
-  <Card title="Help" icon="help-circle" href="/help/">
-    Find answers and troubleshoot common issues.
-  </Card>
+  <LinkCard
+    title="Getting started"
+    href="/getting-started/"
+    description="Follow the introduction to JifoMail and prepare your workspace for setup."
+  />
+  <LinkCard
+    title="What is JifoMail?"
+    href="/getting-started/what-is-jifomail/"
+    description="Understand what JifoMail provides, what your organization manages, and which apps are included."
+  />
+  <LinkCard
+    title="Before you get started"
+    href="/getting-started/before-you-start/"
+    description="Check the information and access you should prepare before connecting your mail server."
+  />
+</CardGrid>
+
+## Manage your workspace
+
+<CardGrid>
+  <LinkCard
+    title="Workspace"
+    href="/workspace/"
+    description="Learn about workspace setup, mail server connection, hostname, branding, and member access."
+  />
+</CardGrid>
+
+## Use JifoMail
+
+<CardGrid>
+  <LinkCard
+    title="Webmail"
+    href="/webmail/"
+    description="Explore Mail, Drive, Calendar, and Contacts."
+  />
+  <LinkCard
+    title="Setup"
+    href="/setup/"
+    description="Review mail server connection and custom hostname requirements."
+  />
+</CardGrid>
+
+## Billing and assistance
+
+<CardGrid>
+  <LinkCard
+    title="Billing"
+    href="/billing/"
+    description="Learn about plans, mailbox licenses, storage limits, payments, and subscriptions."
+  />
+  <LinkCard
+    title="Help"
+    href="/help/"
+    description="Find answers, troubleshoot common issues, and contact support."
+  />
+  <LinkCard
+    title="Legal"
+    href="/legal/"
+    description="Find JifoMail service policies and important service information."
+  />
 </CardGrid>
 
 ## How JifoMail works
