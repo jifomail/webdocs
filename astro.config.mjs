@@ -13,34 +13,57 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/jifomail/webdocs' },
 			],
 			sidebar: [
-				{
-					label: 'Getting started',
-					items: [{ autogenerate: { directory: 'getting-started' } }],
-				},
-				{
-					label: 'Workspace',
-					items: [{ autogenerate: { directory: 'workspace' } }],
-				},
-				{
-					label: 'Billing',
-					items: [{ autogenerate: { directory: 'billing' } }],
-				},
+				{ label: 'Getting started', items: [{ autogenerate: { directory: 'getting-started' } }] },
+				{ label: 'Workspace', items: [{ autogenerate: { directory: 'workspace' } }] },
+				{ label: 'Billing', items: [{ autogenerate: { directory: 'billing' } }] },
 				{
 					label: 'Webmail',
-					items: [{ autogenerate: { directory: 'webmail' } }],
+					items: [
+						{ label: 'Overview', link: '/webmail/' },
+						{
+							label: 'Mail',
+							items: [
+								{ label: 'Overview', link: '/webmail/mail/' },
+								{ label: 'Navigate your mailbox', link: '/webmail/mail/navigate-mailbox/' },
+								{ label: 'Read and manage messages', link: '/webmail/mail/read-and-manage-messages/' },
+								{ label: 'Compose and send email', link: '/webmail/mail/compose-and-send/' },
+								{ label: 'Search email', link: '/webmail/mail/search-email/' },
+								{ label: 'Folders, labels, and filters', link: '/webmail/mail/folders-labels-and-filters/' },
+							],
+						},
+						{
+							label: 'Drive',
+							items: [
+								{ label: 'Overview', link: '/webmail/drive/' },
+								{ label: 'Navigate and manage files', link: '/webmail/drive/manage-files/' },
+								{ label: 'Upload, download, and preview files', link: '/webmail/drive/upload-download-preview/' },
+								{ label: 'Share files and folders', link: '/webmail/drive/sharing/' },
+								{ label: 'Use the Trash', link: '/webmail/drive/trash/' },
+								{ label: 'Drive preferences', link: '/webmail/drive/preferences/' },
+							],
+						},
+						{
+							label: 'Calendar',
+							items: [
+								{ label: 'Overview', link: '/webmail/calendar/' },
+								{ label: 'Create and manage events', link: '/webmail/calendar/create-and-manage-events/' },
+								{ label: 'Invite participants', link: '/webmail/calendar/invite-participants/' },
+								{ label: 'Navigate Calendar', link: '/webmail/calendar/navigate-calendar/' },
+							],
+						},
+						{
+							label: 'Contacts',
+							items: [
+								{ label: 'Overview', link: '/webmail/contacts/' },
+								{ label: 'Browse and search contacts', link: '/webmail/contacts/browse-and-search-contacts/' },
+								{ label: 'Create and edit contacts', link: '/webmail/contacts/create-and-edit-contacts/' },
+							],
+						},
+					],
 				},
-				{
-					label: 'Setup',
-					items: [{ autogenerate: { directory: 'setup' } }],
-				},
-				{
-					label: 'Help',
-					items: [{ autogenerate: { directory: 'help' } }],
-				},
-				{
-					label: 'Legal',
-					items: [{ autogenerate: { directory: 'legal' } }],
-				},
+				{ label: 'Setup', items: [{ autogenerate: { directory: 'setup' } }] },
+				{ label: 'Help', items: [{ autogenerate: { directory: 'help' } }] },
+				{ label: 'Legal', items: [{ autogenerate: { directory: 'legal' } }] },
 			],
 		}),
 		sitemap(),
