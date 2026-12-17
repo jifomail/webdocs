@@ -12,6 +12,9 @@ export default defineConfig({
     integrations: [
         starlight({
             title: 'JifoMail Help Center',
+            components: {
+                SiteTitle: './src/components/DocsSiteTitle.astro',
+            },
             description: 'Guides for setting up and using JifoMail.',
             social: [
                 { icon: 'github', label: 'GitHub', href: 'https://github.com/jifomail/webdocs' },
