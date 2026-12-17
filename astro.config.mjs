@@ -89,7 +89,17 @@ export default defineConfig({
                     ],
                 },
                 { label: 'Help', items: [{ autogenerate: { directory: 'help' } }] },
-                { label: 'Legal', items: [{ autogenerate: { directory: 'legal' } }] },
+                {
+                    label: 'Legal',
+                    items: [
+                        { label: 'Overview', link: '/legal/' },
+                        { label: 'Terms of Service', link: '/legal/terms-of-service/' },
+                        { label: 'Privacy Policy', link: '/legal/privacy/' },
+                        { label: 'Billing & Refund Policy', link: '/legal/billing-refund-policy/' },
+                        { label: 'Acceptable Use Policy', link: '/legal/acceptable-use-policy/' },
+                        { label: 'Data Processing Agreement', link: '/legal/data-processing-agreement/' },
+                    ],
+                },
             ],
         }), sitemap(), alpinejs()],
 
