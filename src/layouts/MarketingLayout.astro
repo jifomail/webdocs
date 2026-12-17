@@ -2,6 +2,7 @@
 import '../styles/home.css';
 import MarketingHeader from '../components/MarketingHeader.astro';
 import MarketingFooter from '../components/MarketingFooter.astro';
+import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
 
 interface Props {
   title: string;
@@ -15,6 +16,7 @@ const { title, description } = Astro.props;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <ThemeProvider />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f5f2ec" />

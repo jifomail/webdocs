@@ -1,5 +1,6 @@
 ---
 import { Menu, X } from '@lucide/astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 
 const registerUrl = 'https://dash.jifomail.com/register';
 const loginUrl = 'https://dash.jifomail.com/login';
@@ -19,6 +20,7 @@ const docsUrl = '/getting-started/';
         <a href="/#faq" class="rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-black/5 hover:text-gray-950">FAQ</a>
       </nav>
       <nav class="hidden items-center gap-2 sm:flex" aria-label="Account">
+        <ThemeSelect />
         <a href={loginUrl} class="rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-black/5 hover:text-gray-950">Sign in</a>
         <a href={registerUrl} class="rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-700">Get started</a>
       </nav>
@@ -34,9 +36,12 @@ const docsUrl = '/getting-started/';
             <a @click="open = false" href="/pricing" class="rounded-md px-3 py-2 text-sm font-medium hover:bg-black/5">Pricing</a>
             <a @click="open = false" href={docsUrl} class="rounded-md px-3 py-2 text-sm font-medium hover:bg-black/5" target="_blank" rel="noreferrer">Documentation</a>
             <a @click="open = false" href="/#faq" class="rounded-md px-3 py-2 text-sm font-medium hover:bg-black/5">FAQ</a>
-            <div class="mt-2 flex gap-2 border-t border-gray-200 pt-3">
+            <div class="mt-2 flex items-center justify-between gap-3 border-t border-gray-200 pt-3">
+              <ThemeSelect />
+              <div class="flex flex-1 gap-2">
               <a href={loginUrl} class="flex-1 rounded-md border border-gray-300 px-4 py-2 text-center text-sm font-semibold">Sign in</a>
-              <a href={registerUrl} class="flex-1 rounded-md bg-gray-900 px-4 py-2 text-center text-sm font-semibold text-white">Get started</a>
+                <a href={registerUrl} class="flex-1 rounded-md bg-gray-900 px-4 py-2 text-center text-sm font-semibold text-white">Get started</a>
+              </div>
             </div>
           </nav>
         </div>

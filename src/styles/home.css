@@ -1,3 +1,5 @@
+@layer starlight.base, starlight.core, starlight.components;
+
 @import "tailwindcss";
 
 /* Marketing homepage styles. This stylesheet is independent of Starlight. */
@@ -42,4 +44,25 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* Minimal Starlight tokens required by ThemeSelect on standalone marketing pages. */
+:root {
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #f3f4f6;
+  --sl-color-gray-2: #d1d5db;
+  --sl-color-gray-6: #1f2937;
+  --sl-color-black: #111827;
+  --sl-color-bg-nav: #1f2937;
+  --sl-text-sm: 0.875rem;
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: #111827;
+  --sl-color-gray-1: #1f2937;
+  --sl-color-gray-2: #4b5563;
+  --sl-color-gray-6: #e5e7eb;
+  --sl-color-black: #ffffff;
+  --sl-color-bg-nav: #faf9f6;
 }
