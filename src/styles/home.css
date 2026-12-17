@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Marketing homepage styles. This stylesheet is independent of Starlight. */
+.marketing-home [x-cloak] {
+  display: none !important;
+}
+
+.marketing-home .home-surface {
+  background-color: #faf9f6;
+}
+
+.marketing-home .home-hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(99 102 241 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(99 102 241 / 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.marketing-home .home-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.marketing-home .home-emphasis {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.marketing-home .home-mockup {
+  box-shadow: 0 24px 70px -32px rgb(15 23 42 / 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-home *,
+  .marketing-home *::before,
+  .marketing-home *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
