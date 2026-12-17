@@ -22,6 +22,7 @@ export default defineConfig({
             ],
             sidebar: [
                 { label: 'Getting started', items: [{ autogenerate: { directory: 'getting-started' } }] },
+                { label: 'Setup', items: [{ autogenerate: { directory: 'setup' } }] },
                 { label: 'Workspace', items: [{ autogenerate: { directory: 'workspace' } }] },
                 { label: 'Billing', items: [{ autogenerate: { directory: 'billing' } }] },
                 {
@@ -84,7 +85,6 @@ export default defineConfig({
                         },
                     ],
                 },
-                { label: 'Setup', items: [{ autogenerate: { directory: 'setup' } }] },
                 { label: 'Help', items: [{ autogenerate: { directory: 'help' } }] },
                 { label: 'Legal', items: [{ autogenerate: { directory: 'legal' } }] },
             ],
