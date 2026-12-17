@@ -2,13 +2,62 @@
 
 @import "tailwindcss";
 
-/* Marketing homepage styles. This stylesheet is independent of Starlight. */
+/* Semantic tokens stay dynamic so all marketing utilities follow Starlight's theme. */
+@theme {
+  --color-page: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f9fafb;
+  --color-surface-subtle: #f3f4f6;
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-ink-on-inverse-muted: #9ca3af;
+  --color-line: #e5e7eb;
+  --color-line-strong: #d1d5db;
+  --color-inverse-line: #374151;
+  --color-accent: #4338ca;
+  --color-accent-strong: #312e81;
+  --color-accent-soft: #eef2ff;
+  --color-accent-line: #c7d2fe;
+  --color-accent-on-inverse: #a5b4fc;
+  --color-ink-strong: #111827;
+  --color-ink-hover: #374151;
+  --color-inverse: #030712;
+  --color-inverse-hover: #1f2937;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-page: #111318;
+  --color-surface: #191d24;
+  --color-surface-muted: #202630;
+  --color-surface-subtle: #29313d;
+  --color-ink: #f3f4f6;
+  --color-ink-muted: #a1aab8;
+  --color-ink-on-inverse-muted: #9ca3af;
+  --color-line: #343d4a;
+  --color-line-strong: #465263;
+  --color-inverse-line: #465263;
+  --color-accent: #a5b4fc;
+  --color-accent-strong: #c7d2fe;
+  --color-accent-soft: #292b49;
+  --color-accent-line: #555b91;
+  --color-accent-on-inverse: #c7d2fe;
+  --color-ink-strong: #303846;
+  --color-ink-hover: #3b4655;
+  --color-inverse: #090b10;
+  --color-inverse-hover: #252c37;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
 [x-cloak] {
   display: none !important;
 }
 
 .marketing-home .home-surface {
-  background-color: #faf9f6;
+  background-color: var(--color-page);
 }
 
 .marketing-home .home-hero-grid {
@@ -17,6 +66,12 @@
     linear-gradient(to bottom, rgb(99 102 241 / 0.055) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+:root[data-theme='dark'] .marketing-home .home-hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(165 180 252 / 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(165 180 252 / 0.075) 1px, transparent 1px);
 }
 
 .marketing-home .home-eyebrow {
@@ -37,6 +92,10 @@
   box-shadow: 0 24px 70px -32px rgb(15 23 42 / 0.32);
 }
 
+:root[data-theme='dark'] .marketing-home .home-mockup {
+  box-shadow: 0 24px 70px -32px rgb(0 0 0 / 0.8);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marketing-home *,
   .marketing-home *::before,
@@ -45,7 +104,6 @@
     transition-duration: 0.01ms !important;
   }
 }
-
 
 /* Minimal Starlight tokens required by ThemeSelect on standalone marketing pages. */
 :root {
