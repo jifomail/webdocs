@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Marketing homepage styles. This stylesheet is independent of Starlight. */
-.marketing-home [x-cloak] {
+[x-cloak] {
   display: none !important;
 }
 
