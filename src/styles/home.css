@@ -1,4 +1,5 @@
-@layer starlight.base, starlight.core, starlight.components;
+/* Keep Starlight component styles above Tailwind's reset and component layers. */
+@layer theme, base, starlight.base, starlight.core, components, starlight.components, utilities;
 
 @import "tailwindcss";
 
