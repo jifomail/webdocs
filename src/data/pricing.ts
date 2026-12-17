@@ -52,7 +52,7 @@ export const pricing: PricingConfig = {
       storageGb: 5,
       highlights: [
         'All core apps: Mail, Drive, Calendar and Contacts',
-        'Room for larger mailboxes',
+        'Custom domain support',
       ],
     },
     {
