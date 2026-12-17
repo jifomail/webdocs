@@ -4,8 +4,8 @@ import {
 } from '@lucide/astro';
 import { pricing } from '../data/pricing';
 
-const registerUrl = 'https://jifomail.com/admin/register';
-const loginUrl = 'https://jifomail.com/admin/login';
+const registerUrl = 'https://dash.jifomail.com/register';
+const loginUrl = 'https://dash.jifomail.com/login';
 const { plans, symbol, currency, billing, blockSize } = pricing;
 const money = (amount: number) => `${symbol}${Math.round(amount).toLocaleString('en-US')}`;
 const isFree = (plan: (typeof plans)[number]) => plan.price <= 0;
