@@ -79,7 +79,7 @@ export const pricing: PricingConfig = {
       storageGb: 20,
       highlights: [
         'Everything in Pro',
-        'Twice the storage per mailbox',
+        'Twice the usage limit',
       ],
     },
     {
@@ -92,7 +92,7 @@ export const pricing: PricingConfig = {
       storageGb: 50,
       highlights: [
         'Everything in Business',
-        'The largest storage per mailbox',
+        'The highest usage limit',
       ],
     },
   ],

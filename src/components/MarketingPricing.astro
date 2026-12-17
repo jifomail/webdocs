@@ -25,11 +25,15 @@ const faqItems = [
   },
   {
     q: 'Does JifoMail change my mailbox quotas?',
-    a: 'No. Mailbox quotas are set in Stalwart and JifoMail does not touch them. The storage figure on each plan is the maximum a mailbox can use on JifoMail.',
+    a: 'No. Mailbox quotas are configured on your Stalwart server and JifoMail does not set, reduce or change them. The usage limit shown for each plan applies to the amount of data currently stored in each mailbox.',
+  },
+  {
+    q: 'What does the mailbox usage limit mean?',
+    a: 'The usage limit is based on how much data is currently stored in a mailbox, not the quota configured on your Stalwart server. For example, if your server allows a mailbox to use up to 100GB but it currently stores only 1GB, it can still sign in and use the Basic plan with its 5GB usage limit. JifoMail does not provide mailbox storage or change your server-side quota.',
   },
   {
     q: 'Do all plans include Mail, Drive, Calendar and Contacts?',
-    a: 'Yes. Every plan includes all the core apps. Higher plans add more storage per mailbox and extra privacy features.',
+    a: 'Yes. Every plan includes all the core apps. Higher plans offer higher mailbox usage limits and extra privacy features.',
   },
   {
     q: 'Does the Free plan expire?',
@@ -80,8 +84,8 @@ const included = [
                   {!free && `About ${symbol}${perMailboxMonth(plan).toFixed(2)} per mailbox per month`}
                 </p>
                 <div class="mt-6 rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-800">
-                  <span class="text-2xl font-semibold tracking-tight text-gray-900">{plan.storageGb} GB</span>
-                  <span class="text-gray-600">per mailbox</span>
+                  <span class="text-2xl font-semibold tracking-tight text-gray-900">{plan.storageGb}GB</span>
+                  <span class="text-gray-600">usage limit</span>
                 </div>
                 <ul class="mt-6 space-y-3 text-sm text-gray-700">
                   {plan.highlights.map((highlight) => <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-indigo-600" />{highlight}</li>)}
@@ -95,7 +99,7 @@ const included = [
         </div>
         <p class="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-gray-600">
           Prices are in {currency} and billed every {billing}. Plans and prices may change.
-          JifoMail never changes the mailbox quotas you set in Stalwart; the storage shown is the most a mailbox can use on JifoMail.
+          The usage limit applies to the data currently stored in each mailbox, not its Stalwart quota.
         </p>
       </div>
     </section>
@@ -134,7 +138,7 @@ const included = [
               <tr><th scope="row" class="px-5 py-4 font-medium text-gray-900">Price per {billing}</th>{plans.map((plan) => <td class="px-5 py-4">{isFree(plan) ? 'Free' : money(plan.price)}</td>)}</tr>
               <tr><th scope="row" class="px-5 py-4 font-medium text-gray-900">Mailboxes</th>{plans.map((plan) => <td class="px-5 py-4">{plan.unit === 'block' ? `Per block of ${plan.mailboxes}` : `Up to ${plan.mailboxes}`}</td>)}</tr>
               <tr><th scope="row" class="px-5 py-4 font-medium text-gray-900">Per mailbox per month</th>{plans.map((plan) => <td class="px-5 py-4">{isFree(plan) ? '—' : `About ${symbol}${perMailboxMonth(plan).toFixed(2)}`}</td>)}</tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-gray-900">Storage per mailbox</th>{plans.map((plan) => <td class="px-5 py-4">{plan.storageGb} GB</td>)}</tr>
+              <tr><th scope="row" class="px-5 py-4 font-medium text-gray-900">Mailbox usage limit</th>{plans.map((plan) => <td class="px-5 py-4">{plan.storageGb}GB</td>)}</tr>
               <tr><th scope="row" class="px-5 py-4 font-medium text-gray-900">Mail, Drive, Calendar, Contacts</th>{plans.map(() => <td class="px-5 py-4"><Check size={16} class="text-indigo-600" /><span class="sr-only">Included</span></td>)}</tr>
             </tbody>
           </table>
