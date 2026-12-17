@@ -79,7 +79,7 @@ export const pricing: PricingConfig = {
       storageGb: 20,
       highlights: [
         'Everything in Pro',
-        'Twice the usage limit',
+        'Twice the storage limit',
       ],
     },
     {
@@ -92,7 +92,7 @@ export const pricing: PricingConfig = {
       storageGb: 50,
       highlights: [
         'Everything in Business',
-        'The highest usage limit',
+        'The highest storage limit',
       ],
     },
   ],
