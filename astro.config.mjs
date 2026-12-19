@@ -16,6 +16,10 @@ export default defineConfig({
                 SiteTitle: './src/components/DocsSiteTitle.astro',
             },
             description: 'Guides for setting up and using JifoMail.',
+            lastUpdated: true,
+            editLink: {
+                baseUrl: 'https://github.com/jifomail/webdocs/edit/feature/marketing-homepage/',
+            },
             social: [
                 { icon: 'github', label: 'GitHub', href: 'https://github.com/jifomail/webdocs' },
             ],
