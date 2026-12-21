@@ -1,220 +1,768 @@
 ---
 import {
-  ArrowRight, CalendarDays, Check, ChevronDown, FileText, Globe, HardDrive,
-  Inbox, Link2, Lock, Mail, Menu, Plus, RefreshCw, Send, ShieldCheck,
-  Star, Trash2, Users,
+  ArrowRight, CalendarDays, Check, Cloud, EyeOff, FileText, FolderOpen, Globe,
+  HardDrive, Inbox, KeyRound, Layers, Link2, Lock, Mail, Plus, RefreshCw,
+  Send, Server, Shield, ShieldCheck, Sparkles, Star, Trash2, Users, Zap,
 } from '@lucide/astro';
 
 const registerUrl = 'https://dash.jifomail.com/register';
 const loginUrl = 'https://dash.jifomail.com/login';
 const pricingUrl = '/pricing';
-const rfcs = [
-  [8620, 'JMAP Core'], [8621, 'JMAP Mail'], [9661, 'JMAP for Sieve Scripts'],
-  [9610, 'JMAP for Contacts'], [9425, 'JMAP for Quotas'],
-  [9404, 'JMAP Blob Management'], [9670, 'JMAP Sharing'],
-  [6749, 'OAuth 2.0'], [7636, 'PKCE'],
+
+const apps = [
+  {
+    title: 'Mail',
+    Icon: Mail,
+    summary: 'Fast, keyboard-friendly inbox with live JMAP sync.',
+    items: [
+      'Conversations and labels',
+      'Sieve filters & scheduled send',
+      'Remote image proxy',
+      'Tracking image protection',
+    ],
+  },
+  {
+    title: 'Drive',
+    Icon: HardDrive,
+    summary: 'Cloud file storage backed directly by your Stalwart server.',
+    items: ['Files and folders', 'Sharing and public links', 'Parallel large uploads', 'Folder download as zip'],
+  },
+  {
+    title: 'Calendar',
+    Icon: CalendarDays,
+    summary: 'Schedules and invites synced in real time across devices.',
+    items: ['Multiple calendars', 'Live cross-device sync', 'Clean day and week views'],
+  },
+  {
+    title: 'Contacts',
+    Icon: Users,
+    summary: 'Shared and personal address books always up to date.',
+    items: ['Address books and cards', 'Fast recipient autocomplete', 'Live cross-device sync'],
+  },
 ];
-const drafts = [
-  ['draft-ietf-jmap-calendars', 'JMAP for Calendars'],
-  ['draft-ietf-jmap-filenode', 'JMAP for File Storage'],
-  ['draft-ietf-jmap-metadata', 'JMAP Object Metadata'],
+
+const privacyPillars = [
+  {
+    title: 'Zero content storage',
+    description: 'Emails, attachments, Drive files, calendars, and contacts stay on your Stalwart server. JifoMail only keeps workspace settings and user preferences.',
+    Icon: Server,
+  },
+  {
+    title: 'Remote image proxy',
+    description: 'External images are fetched through JifoMail servers instead of the user’s browser, hiding IP addresses and device fingerprints from senders.',
+    Icon: Globe,
+  },
+  {
+    title: 'Tracking image protection',
+    description: 'Detects and blocks hidden 1×1 tracking pixels and read-receipt beacons so senders cannot silently monitor when or where emails are opened.',
+    Icon: EyeOff,
+  },
+  {
+    title: 'Your domain, your brand',
+    description: 'Point a custom hostname like mail.yourcompany.com via CNAME and customise the workspace name, logo, and favicon.',
+    Icon: Sparkles,
+  },
+];
+
+const comparisonRows = [
+  ['How you get it', 'Hosted cloud service, ready in minutes', 'Self-hosted, as a container or static files'],
+  ['Cost', 'Free plan, then from $25 per year for 10 mailboxes', 'Free and open source (AGPL-3.0), plus your own hosting and time'],
+  ['Privacy protection', 'Remote image proxy & tracking pixel blocker (Pro+)', 'Not included'],
+  ['Updates', 'We ship them, roughly weekly to monthly', 'You apply them'],
+  ['Availability', 'Multiple servers in multiple locations behind a load balancer', 'Depends on how you deploy it'],
+  ['Customisation', 'Your name, logo, favicon and own hostname', 'Deep: admin console, plugins and per-domain policies'],
+  ['Apps', 'Mail, Drive, Calendar, Contacts', 'Mail, Calendar, Contacts, Files'],
+  ['Focus', 'Stability, privacy and everyday ease of use', 'Feature breadth and control'],
+];
+
+const faqs = [
+  {
+    q: 'What is JifoMail?',
+    a: 'JifoMail is a hosted cloud webmail client for Stalwart. It gives your users Mail, Drive, Calendar and Contacts in the browser. We run the client; you keep your mail server.',
+  },
+  {
+    q: 'How is JifoMail different from BulwarkMail?',
+    html: '<a class="font-medium text-accent underline-offset-4 hover:underline" href="https://bulwarkmail.org/" target="_blank" rel="noopener noreferrer">BulwarkMail<span class="sr-only"> (opens in new tab)</span></a> is a free, open-source (AGPL-3.0) webmail for Stalwart that you install and operate yourself, with deep customisation and a wide feature set. JifoMail is a managed service: we host it across multiple servers, ship the updates and keep it running, and we focus on stability and everyday ease of use. Both connect to Stalwart over JMAP, and if you enjoy running your own stack, BulwarkMail is a great choice.',
+  },
+  {
+    q: 'Do I still need my own Stalwart server?',
+    html: 'Yes. JifoMail is the cloud webmail client. <a class="font-medium text-accent underline-offset-4 hover:underline" href="https://stalw.art/" target="_blank" rel="noopener noreferrer">Stalwart<span class="sr-only"> (opens in new tab)</span></a> handles mail delivery, storage, accounts and identity, and JifoMail connects to it over JMAP.',
+  },
+  {
+    q: 'How does JifoMail stay compatible with Stalwart?',
+    a: 'We follow Stalwart releases and documentation closely, and ship updates regularly — roughly weekly to monthly — so new capabilities and fixes arrive automatically without any maintenance on your side.',
+  },
+  {
+    q: 'What data do you store?',
+    a: 'We do not store your messages, files, calendars or contacts: they stay on your Stalwart server. We keep only what is needed to run the service: your workspace settings, your mail server address, per-user preferences and last sign-in times. For public Drive share links we also keep a public account key on our servers; it is never sent to the browser.',
+  },
+  {
+    q: 'Does JifoMail change my mailbox quotas?',
+    a: 'No. Mailbox quotas are set in Stalwart and JifoMail does not touch them. Your plan only sets the maximum storage a mailbox can use on JifoMail.',
+  },
+  {
+    q: 'Can I use my own domain for webmail?',
+    a: 'Yes. Every workspace comes with a ready-to-use address such as calm-river-3fa9.jifomail.com, and you can point your own hostname at it with a CNAME record.',
+  },
+  {
+    q: 'How much does it cost?',
+    html: `The Free plan covers up to 5 mailboxes with 1 GB each. Paid plans are billed yearly per block of 10 mailboxes, starting at $25 per year. <a class="font-medium text-accent underline-offset-4 hover:underline" href="${pricingUrl}">See all plans</a>.`,
+  },
+  {
+    q: 'How often is JifoMail updated?',
+    a: 'Releases ship regularly, roughly weekly to monthly, so you get fixes and improvements without installing or upgrading anything.',
+  },
+  {
+    q: 'Can I move to a self-hosted client later?',
+    a: 'Yes. Your mail stays in your Stalwart server, so you can switch to another JMAP client at any time, including a self-hosted one such as BulwarkMail.',
+  },
 ];
 ---
 <div class="marketing-home bg-page text-ink antialiased">
-
-  <main>
+  <main id="main-content" tabindex="-1" class="outline-none">
     <!-- Hero -->
     <section class="home-surface relative overflow-hidden">
       <div class="home-hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-      <div class="relative mx-auto max-w-6xl px-4 pt-16 text-center sm:px-6 sm:pt-24">
-        <p class="home-eyebrow inline-flex items-center gap-2 text-accent"><span class="h-px w-6 bg-accent/60"></span>JMAP-first · Built for Stalwart<span class="h-px w-6 bg-accent/60"></span></p>
-        <h1 class="mx-auto mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-ink sm:text-6xl sm:leading-[1.05]">
+      <div class="relative mx-auto max-w-6xl px-4 pb-4 pt-10 text-center sm:px-6 sm:pt-16">
+        <div class="inline-flex items-center gap-2.5 rounded-full border border-accent-line/80 bg-surface/80 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-accent shadow-xs backdrop-blur-sm">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+          </span>
+          <span>Cloud JMAP Webmail · Built for Stalwart</span>
+        </div>
+
+        <h1 class="mx-auto mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-ink sm:text-6xl sm:leading-[1.06]">
           The managed webmail for <span class="home-emphasis text-accent">Stalwart.</span>
         </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-ink-muted">
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">
           JifoMail is a hosted JMAP client served from multiple servers in multiple locations.
           You keep your Stalwart server, your domains and your data — we run the fast, clean
           webmail your users open every day.
         </p>
-        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href={registerUrl} class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-ink-strong px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-hover sm:w-auto">Get started free <ArrowRight size={16} /></a>
-          <a href={pricingUrl} class="inline-flex w-full items-center justify-center rounded-md border border-line bg-surface/80 px-6 py-3 text-sm font-semibold text-ink transition hover:bg-surface sm:w-auto">See pricing</a>
+
+        <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href={registerUrl} class="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-cta-bg px-6 py-3 text-sm font-semibold text-cta-text shadow-sm transition-all hover:bg-cta-hover sm:w-auto">
+            <span>Get started free</span>
+            <ArrowRight size={16} class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+          <a href={pricingUrl} class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-line bg-surface/90 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle sm:w-auto">
+            See pricing
+          </a>
         </div>
-        <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-ink-muted">
-          <li class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Free plan for up to 5 mailboxes</li>
-          <li class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Your own webmail hostname</li>
-          <li class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Updates every week to month</li>
+
+        <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-ink-muted">
+          <li class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>Free plan for up to 5 mailboxes</li>
+          <li class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>Your own webmail hostname</li>
+          <li class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>Updates every week to month</li>
         </ul>
 
-        <!-- Product mockup -->
-        <div class="relative mx-auto mt-14 max-w-5xl">
-          <div class="home-mockup overflow-hidden rounded-t-2xl border border-b-0 border-line/80 bg-surface">
-            <div class="flex items-center gap-2 border-b border-line bg-surface-muted px-4 py-3">
-              <span class="h-3 w-3 rounded-full bg-line-strong"></span><span class="h-3 w-3 rounded-full bg-line-strong"></span><span class="h-3 w-3 rounded-full bg-line-strong"></span>
-              <div class="mx-auto flex w-full max-w-sm items-center justify-center gap-2 rounded-md bg-surface px-3 py-1 text-xs text-ink-muted ring-1 ring-line"><Lock size={12} />mail.your-company.com</div>
-              <span class="w-9"></span>
+        <!-- Interactive 4-App Cloud Webmail Preview -->
+        <div class="relative mx-auto mt-10 max-w-5xl" x-data="{ app: 'mail' }">
+          <div class="home-mockup overflow-hidden rounded-t-2xl border border-b-0 border-line/90 bg-surface">
+            <!-- Window Top Bar + App Switcher -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-muted/90 px-4 py-2.5 backdrop-blur-sm">
+              <div class="flex items-center gap-2" aria-hidden="true">
+                <span class="h-3 w-3 rounded-full bg-line-strong"></span>
+                <span class="h-3 w-3 rounded-full bg-line-strong"></span>
+                <span class="h-3 w-3 rounded-full bg-line-strong"></span>
+              </div>
+
+              <div class="flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1 text-xs text-ink-muted" aria-hidden="true">
+                <Lock size={12} class="text-accent" />
+                <span>mail.your-company.com</span>
+              </div>
+
+              <div class="flex items-center gap-1 rounded-lg bg-surface-subtle p-1" role="tablist" aria-label="Preview JifoMail apps">
+                <button
+                  type="button"
+                  role="tab"
+                  :aria-selected="(app === 'mail').toString()"
+                  @click="app = 'mail'"
+                  :class="app === 'mail' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'"
+                  class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+                >
+                  <Mail size={13} aria-hidden="true" />
+                  <span>Mail</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  :aria-selected="(app === 'drive').toString()"
+                  @click="app = 'drive'"
+                  :class="app === 'drive' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'"
+                  class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+                >
+                  <HardDrive size={13} aria-hidden="true" />
+                  <span>Drive</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  :aria-selected="(app === 'calendar').toString()"
+                  @click="app = 'calendar'"
+                  :class="app === 'calendar' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'"
+                  class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+                >
+                  <CalendarDays size={13} aria-hidden="true" />
+                  <span>Calendar</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  :aria-selected="(app === 'contacts').toString()"
+                  @click="app = 'contacts'"
+                  :class="app === 'contacts' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'"
+                  class="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+                >
+                  <Users size={13} aria-hidden="true" />
+                  <span>Contacts</span>
+                </button>
+              </div>
             </div>
-            <div class="grid grid-cols-12 text-left text-sm">
-              <div class="col-span-3 hidden border-r border-line bg-surface-muted/70 p-4 md:block">
-                <div class="rounded-md bg-ink-strong px-3 py-2 text-center text-xs font-semibold text-white">Compose</div>
-                <ul class="mt-5 space-y-1 text-ink-muted">
-                  <li class="flex items-center justify-between rounded-md bg-accent-soft px-3 py-2 font-medium text-accent"><span class="inline-flex items-center gap-2"><Inbox size={16} />Inbox</span><span class="text-xs">12</span></li>
-                  <li class="flex items-center gap-2 px-3 py-2"><Star size={16} />Starred</li>
-                  <li class="flex items-center gap-2 px-3 py-2"><Send size={16} />Sent</li>
-                  <li class="flex items-center gap-2 px-3 py-2"><FileText size={16} />Drafts</li>
-                  <li class="flex items-center gap-2 px-3 py-2"><Trash2 size={16} />Trash</li>
-                </ul>
+
+            <!-- App Panels (Decorative UI preview) -->
+            <div aria-hidden="true" class="min-h-[260px] text-left text-sm">
+              <!-- Mail Panel -->
+              <div x-show="app === 'mail'" class="grid grid-cols-12">
+                <div class="col-span-3 hidden border-r border-line bg-surface-muted/60 p-4 md:block">
+                  <div class="rounded-lg bg-cta-bg px-3 py-2 text-center text-xs font-semibold text-cta-text">Compose</div>
+                  <ul class="mt-5 space-y-1 text-ink-muted">
+                    <li class="flex items-center justify-between rounded-md bg-accent-soft px-3 py-2 font-medium text-accent">
+                      <span class="inline-flex items-center gap-2"><Inbox size={16} />Inbox</span>
+                      <span class="text-xs font-semibold">12</span>
+                    </li>
+                    <li class="flex items-center gap-2 px-3 py-2"><Star size={16} />Starred</li>
+                    <li class="flex items-center gap-2 px-3 py-2"><Send size={16} />Sent</li>
+                    <li class="flex items-center gap-2 px-3 py-2"><FileText size={16} />Drafts</li>
+                    <li class="flex items-center gap-2 px-3 py-2"><Trash2 size={16} />Trash</li>
+                  </ul>
+                </div>
+                <div class="col-span-12 border-line md:col-span-4 md:border-r">
+                  <div class="flex items-center justify-between border-b border-line px-4 py-3">
+                    <div class="flex-1 rounded-md bg-surface-subtle px-3 py-1.5 text-xs text-ink-muted">Search mail…</div>
+                  </div>
+                  <ul class="divide-y divide-line">
+                    <li class="bg-accent-soft/55 px-4 py-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-2 font-semibold text-ink">
+                          <span class="h-2 w-2 rounded-full bg-accent"></span>
+                          Product team
+                        </span>
+                        <span class="text-xs text-ink-muted">09:41</span>
+                      </div>
+                      <p class="mt-0.5 truncate font-medium text-ink">Q4 roadmap review</p>
+                      <p class="truncate text-xs text-ink-muted">Agenda attached, please add your notes before…</p>
+                    </li>
+                    <li class="px-4 py-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-ink">Billing</span>
+                        <span class="text-xs text-ink-muted">Yesterday</span>
+                      </div>
+                      <p class="mt-0.5 truncate font-medium text-ink">Your invoice is ready</p>
+                      <p class="truncate text-xs text-ink-muted">Thanks for your payment. A copy of the receipt…</p>
+                    </li>
+                    <li class="px-4 py-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-ink">Support</span>
+                        <span class="text-xs text-ink-muted">Mon</span>
+                      </div>
+                      <p class="mt-0.5 truncate text-ink">Re: Domain verification</p>
+                      <p class="truncate text-xs text-ink-muted">The CNAME record has been detected and…</p>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-span-5 hidden p-6 md:block">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent">Live JMAP Sync</span>
+                      <span class="rounded-full border border-line bg-surface-muted px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">Images proxied · Trackers blocked</span>
+                    </div>
+                    <span class="text-xs text-ink-muted">Today, 09:41</span>
+                  </div>
+                  <p class="mt-3 text-lg font-semibold text-ink">Q4 roadmap review</p>
+                  <p class="mt-1 text-xs text-ink-muted">From: Product team &lt;product@your-company.com&gt;</p>
+                  <div class="mt-5 space-y-3">
+                    <div class="h-2 w-full rounded bg-surface-subtle"></div>
+                    <div class="h-2 w-11/12 rounded bg-surface-subtle"></div>
+                    <div class="h-2 w-4/5 rounded bg-surface-subtle"></div>
+                    <div class="h-2 w-2/3 rounded bg-surface-subtle"></div>
+                  </div>
+                </div>
               </div>
-              <div class="col-span-12 border-line md:col-span-4 md:border-r">
-                <div class="border-b border-line px-4 py-3"><div class="rounded-md bg-surface-subtle px-3 py-2 text-xs text-ink-muted">Search mail…</div></div>
-                <ul class="divide-y divide-line">
-                  <li class="bg-accent-soft/60 px-4 py-3"><div class="flex items-center justify-between"><span class="font-semibold text-ink">Product team</span><span class="text-xs text-ink-muted">09:41</span></div><p class="mt-0.5 truncate font-medium text-ink">Q4 roadmap review</p><p class="truncate text-xs text-ink-muted">Agenda attached, please add your notes before…</p></li>
-                  <li class="px-4 py-3"><div class="flex items-center justify-between"><span class="font-semibold text-ink">Billing</span><span class="text-xs text-ink-muted">Yesterday</span></div><p class="mt-0.5 truncate font-medium text-ink">Your invoice is ready</p><p class="truncate text-xs text-ink-muted">Thanks for your payment. A copy of the receipt…</p></li>
-                  <li class="px-4 py-3"><div class="flex items-center justify-between"><span class="text-ink">Support</span><span class="text-xs text-ink-muted">Mon</span></div><p class="mt-0.5 truncate text-ink">Re: Domain verification</p><p class="truncate text-xs text-ink-muted">The CNAME record has been detected and…</p></li>
-                </ul>
+
+              <!-- Drive Panel -->
+              <div x-cloak x-show="app === 'drive'" class="grid grid-cols-12">
+                <div class="col-span-3 hidden border-r border-line bg-surface-muted/60 p-4 md:block">
+                  <div class="rounded-lg bg-cta-bg px-3 py-2 text-center text-xs font-semibold text-cta-text">Upload files</div>
+                  <ul class="mt-5 space-y-1 text-ink-muted">
+                    <li class="flex items-center gap-2 rounded-md bg-accent-soft px-3 py-2 font-medium text-accent"><FolderOpen size={16} />My Drive</li>
+                    <li class="flex items-center gap-2 px-3 py-2"><Users size={16} />Shared with me</li>
+                    <li class="flex items-center gap-2 px-3 py-2"><Link2 size={16} />Public links</li>
+                    <li class="flex items-center gap-2 px-3 py-2"><Trash2 size={16} />Trash</li>
+                  </ul>
+                </div>
+                <div class="col-span-12 p-5 md:col-span-9">
+                  <div class="flex items-center justify-between border-b border-line pb-3">
+                    <span class="font-semibold text-ink">My Drive / Team Assets</span>
+                    <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent">Parallel Uploads</span>
+                  </div>
+                  <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                    <div class="rounded-xl border border-line bg-surface-muted/50 p-3.5">
+                      <FolderOpen size={18} class="text-accent" />
+                      <p class="mt-2 font-medium text-ink">Brand Guidelines</p>
+                      <p class="text-xs text-ink-muted">14 files · Zip ready</p>
+                    </div>
+                    <div class="rounded-xl border border-line bg-surface-muted/50 p-3.5">
+                      <FileText size={18} class="text-accent" />
+                      <p class="mt-2 font-medium text-ink">Q4-Report.pdf</p>
+                      <p class="text-xs text-ink-muted">4.2 MB · Public link active</p>
+                    </div>
+                    <div class="rounded-xl border border-line bg-surface-muted/50 p-3.5">
+                      <FolderOpen size={18} class="text-accent" />
+                      <p class="mt-2 font-medium text-ink">Invoices 2026</p>
+                      <p class="text-xs text-ink-muted">28 files · Encrypted on server</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="col-span-5 hidden p-6 md:block">
-                <p class="text-xs uppercase tracking-wide text-ink-on-inverse-muted">Inbox</p><h3 class="mt-2 text-lg font-semibold text-ink">Q4 roadmap review</h3><p class="mt-1 text-xs text-ink-muted">Product team · 09:41</p>
-                <div class="mt-5 space-y-3"><div class="h-2 w-full rounded bg-surface-subtle"></div><div class="h-2 w-11/12 rounded bg-surface-subtle"></div><div class="h-2 w-4/5 rounded bg-surface-subtle"></div><div class="h-2 w-2/3 rounded bg-surface-subtle"></div></div>
+
+              <!-- Calendar Panel -->
+              <div x-cloak x-show="app === 'calendar'" class="p-6">
+                <div class="flex items-center justify-between border-b border-line pb-3">
+                  <span class="font-semibold text-ink">December 2026 · Team Schedule</span>
+                  <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent">Real-time Sync</span>
+                </div>
+                <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                  <div class="rounded-xl border border-accent-line bg-accent-soft/50 p-4">
+                    <p class="text-xs font-semibold text-accent">09:30 – 10:15</p>
+                    <p class="mt-1 font-semibold text-ink">Weekly Product Sync</p>
+                    <p class="mt-1 text-xs text-ink-muted">4 participants · Work calendar</p>
+                  </div>
+                  <div class="rounded-xl border border-line bg-surface-muted/50 p-4">
+                    <p class="text-xs font-semibold text-ink-muted">13:00 – 13:45</p>
+                    <p class="mt-1 font-semibold text-ink">Mail Server Maintenance</p>
+                    <p class="mt-1 text-xs text-ink-muted">Ops team · Infrastructure</p>
+                  </div>
+                  <div class="rounded-xl border border-line bg-surface-muted/50 p-4">
+                    <p class="text-xs font-semibold text-ink-muted">16:00 – 16:30</p>
+                    <p class="mt-1 font-semibold text-ink">Customer Onboarding</p>
+                    <p class="mt-1 text-xs text-ink-muted">Video link attached</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contacts Panel -->
+              <div x-cloak x-show="app === 'contacts'" class="p-6">
+                <div class="flex items-center justify-between border-b border-line pb-3">
+                  <span class="font-semibold text-ink">Directory · All Contacts</span>
+                  <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent">Shared Address Books</span>
+                </div>
+                <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                  <div class="flex items-center gap-3 rounded-xl border border-line bg-surface-muted/50 p-3.5">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">AL</span>
+                    <div class="min-w-0">
+                      <p class="truncate font-medium text-ink">Alex Lin</p>
+                      <p class="truncate text-xs text-ink-muted">alex@your-company.com</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 rounded-xl border border-line bg-surface-muted/50 p-3.5">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">MS</span>
+                    <div class="min-w-0">
+                      <p class="truncate font-medium text-ink">Maya Sato</p>
+                      <p class="truncate text-xs text-ink-muted">maya@your-company.com</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 rounded-xl border border-line bg-surface-muted/50 p-3.5">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">TK</span>
+                    <div class="min-w-0">
+                      <p class="truncate font-medium text-ink">Tomasz Kowalski</p>
+                      <p class="truncate text-xs text-ink-muted">tomasz@your-company.com</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface to-transparent" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface to-transparent" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <!-- Why managed -->
+    <!-- Why JifoMail (Bento Grid) -->
     <section class="bg-surface">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-        <div class="max-w-2xl">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div class="max-w-2xl" data-reveal>
           <p class="home-eyebrow text-accent">Why JifoMail</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Webmail as a service, <span class="home-emphasis">not another thing to run.</span></h2>
-          <p class="mt-4 text-lg leading-8 text-ink-muted">Point JifoMail at your Stalwart server and your users get a modern inbox. We take care of hosting, scaling and updates.</p>
+          <h2 class="mt-2.5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Webmail as a cloud service, <span class="home-emphasis">not another thing to run.</span></h2>
+          <p class="mt-3 text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">Point JifoMail at your Stalwart server and your users get a modern inbox. We take care of global hosting, scaling and updates.</p>
         </div>
-        <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          <article class="bg-surface p-7"><span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent"><RefreshCw size={21} /></span><h3 class="mt-5 text-base font-semibold text-ink">Managed for you</h3><p class="mt-2 text-sm leading-6 text-ink-muted">Nothing to install, patch or upgrade. New releases ship regularly, from weekly to monthly.</p></article>
-          <article class="bg-surface p-7"><span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent"><Globe size={21} /></span><h3 class="mt-5 text-base font-semibold text-ink">Distributed and balanced</h3><p class="mt-2 text-sm leading-6 text-ink-muted">Served from multiple servers in multiple locations, with a load balancer spreading the traffic.</p></article>
-          <article class="bg-surface p-7"><span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent"><Link2 size={21} /></span><h3 class="mt-5 text-base font-semibold text-ink">Your own hostname</h3><p class="mt-2 text-sm leading-6 text-ink-muted">Start on a ready-made address, then point your own webmail domain at it whenever you like.</p></article>
-          <article class="bg-surface p-7"><span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent"><ShieldCheck size={21} /></span><h3 class="mt-5 text-base font-semibold text-ink">Your mail stays yours</h3><p class="mt-2 text-sm leading-6 text-ink-muted">Messages, files, calendars and contacts stay on your Stalwart server. We only provide the client.</p></article>
+
+        <div class="mt-9 grid gap-4 md:grid-cols-6">
+          <article data-reveal data-reveal-delay="1" class="home-bento-card rounded-2xl border border-line bg-surface-muted/40 p-5 sm:p-6 md:col-span-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <Globe size={21} aria-hidden="true" />
+              </span>
+              <div class="flex flex-wrap gap-1.5 text-xs font-medium text-ink-muted">
+                <span class="rounded-full border border-line bg-surface px-2.5 py-1">North America</span>
+                <span class="rounded-full border border-line bg-surface px-2.5 py-1">Europe</span>
+                <span class="rounded-full border border-line bg-surface px-2.5 py-1">Asia-Pacific</span>
+              </div>
+            </div>
+            <h3 class="mt-6 text-lg font-semibold text-ink">Distributed and load-balanced</h3>
+            <p class="mt-2 max-w-xl text-sm leading-6 text-ink-muted">Served from multiple servers across multiple locations, with automatic load balancing so your team gets low-latency webmail wherever they sign in.</p>
+          </article>
+
+          <article data-reveal data-reveal-delay="2" class="home-bento-card rounded-2xl border border-line bg-surface p-5 sm:p-6 md:col-span-2">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent">
+              <RefreshCw size={21} aria-hidden="true" />
+            </span>
+            <h3 class="mt-4 text-lg font-semibold text-ink">Managed for you</h3>
+            <p class="mt-1.5 text-sm leading-6 text-ink-muted">Nothing to install, patch or upgrade. New releases ship regularly, from weekly to monthly.</p>
+          </article>
+
+          <article data-reveal data-reveal-delay="3" class="home-bento-card rounded-2xl border border-line bg-surface p-5 sm:p-6 md:col-span-2">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent">
+              <Link2 size={21} aria-hidden="true" />
+            </span>
+            <h3 class="mt-4 text-lg font-semibold text-ink">Your own hostname</h3>
+            <p class="mt-1.5 text-sm leading-6 text-ink-muted">Start on a ready-made address, then point your own webmail domain at it with a simple CNAME.</p>
+          </article>
+
+          <article data-reveal data-reveal-delay="4" class="home-bento-card rounded-2xl border border-accent-line bg-accent-soft/45 p-5 sm:p-6 md:col-span-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-surface text-accent shadow-xs">
+                <ShieldCheck size={21} aria-hidden="true" />
+              </span>
+              <span class="rounded-full border border-accent-line bg-surface px-3 py-1 text-xs font-semibold text-accent">Zero Content Storage</span>
+            </div>
+            <h3 class="mt-6 text-lg font-semibold text-ink">Your mail stays yours</h3>
+            <p class="mt-2 max-w-xl text-sm leading-6 text-ink-muted">Messages, files, calendars and contacts never leave your Stalwart server's storage. JifoMail acts purely as the fast, modern cloud client.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Four apps -->
     <section id="features" class="home-surface scroll-mt-20 border-y border-line">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-        <div class="max-w-2xl"><p class="home-eyebrow text-accent">Features</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Four apps, <span class="home-emphasis">one account.</span></h2><p class="mt-4 text-lg leading-8 text-ink-muted">Everything your users need day to day, built on JMAP and kept in sync live.</p></div>
-        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="rounded-2xl border border-line bg-surface p-6"><span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent"><Mail size={21} /></span><h3 class="mt-5 text-lg font-semibold text-ink">Mail</h3><ul class="mt-3 space-y-2 text-sm text-ink-muted"><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Conversations and labels</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Sieve filters</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Scheduled send</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Out-of-office replies</li></ul></article>
-          <article class="rounded-2xl border border-line bg-surface p-6"><span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent"><HardDrive size={21} /></span><h3 class="mt-5 text-lg font-semibold text-ink">Drive</h3><ul class="mt-3 space-y-2 text-sm text-ink-muted"><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Files and folders</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Sharing and public links</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Large uploads, in parallel</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Folder download as zip</li></ul></article>
-          <article class="rounded-2xl border border-line bg-surface p-6"><span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent"><CalendarDays size={21} /></span><h3 class="mt-5 text-lg font-semibold text-ink">Calendar</h3><ul class="mt-3 space-y-2 text-sm text-ink-muted"><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Your calendars over JMAP</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Live updates across devices</li></ul></article>
-          <article class="rounded-2xl border border-line bg-surface p-6"><span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent"><Users size={21} /></span><h3 class="mt-5 text-lg font-semibold text-ink">Contacts</h3><ul class="mt-3 space-y-2 text-sm text-ink-muted"><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Address books and contact cards</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Live updates across devices</li></ul></article>
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div class="max-w-2xl" data-reveal>
+          <p class="home-eyebrow text-accent">Features</p>
+          <h2 class="mt-2.5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Four apps, <span class="home-emphasis">one account.</span></h2>
+          <p class="mt-3 text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">Everything your users need day to day, powered by JMAP and kept in sync live across every device.</p>
         </div>
-        <ul class="mt-8 flex flex-wrap gap-2 text-sm text-ink">
-          <li class="rounded-full border border-line bg-surface px-3 py-1">Live push updates</li><li class="rounded-full border border-line bg-surface px-3 py-1">Dark mode</li><li class="rounded-full border border-line bg-surface px-3 py-1">Switch between personal and group accounts</li><li class="rounded-full border border-line bg-surface px-3 py-1">Safe rendering of untrusted email HTML</li><li class="rounded-full border border-line bg-surface px-3 py-1">Remote images loaded through a proxy</li><li class="rounded-full border border-line bg-surface px-3 py-1">Multi-language interface</li>
+        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {apps.map(({ title, summary, Icon, items }, idx) => (
+            <article data-reveal data-reveal-delay={String(idx + 1)} class="home-bento-card flex flex-col rounded-2xl border border-line bg-surface p-5">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <Icon size={21} aria-hidden="true" />
+              </span>
+              <h3 class="mt-5 text-lg font-semibold text-ink">{title}</h3>
+              <p class="mt-1.5 text-sm leading-6 text-ink-muted">{summary}</p>
+              <ul class="mt-5 space-y-2.5 border-t border-line pt-4 text-sm text-ink">
+                {items.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-2 text-sm text-ink" data-reveal>
+          <li class="rounded-full border border-line bg-surface px-3.5 py-1.5">Live push updates</li>
+          <li class="rounded-full border border-line bg-surface px-3.5 py-1.5">Dark mode</li>
+          <li class="rounded-full border border-line bg-surface px-3.5 py-1.5">Switch between personal and group accounts</li>
+          <li class="rounded-full border border-line bg-surface px-3.5 py-1.5">Safe rendering of untrusted email HTML</li>
+          <li class="rounded-full border border-accent-line bg-accent-soft/45 px-3.5 py-1.5 font-medium text-accent">Remote image proxy</li>
+          <li class="rounded-full border border-accent-line bg-accent-soft/45 px-3.5 py-1.5 font-medium text-accent">Tracking image protection</li>
+          <li class="rounded-full border border-line bg-surface px-3.5 py-1.5">Multi-language interface</li>
         </ul>
       </div>
     </section>
 
+    <!-- Cloud Architecture & Privacy (replaces Open standards) -->
+    <section id="privacy" class="scroll-mt-20 bg-surface">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+          <div class="max-w-2xl">
+            <p class="home-eyebrow text-accent">Privacy &amp; Architecture</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Cloud speed, <span class="home-emphasis">server-side ownership.</span></h2>
+            <p class="mt-4 text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">JifoMail sits between your users' browsers and your Stalwart server — accelerating delivery and protecting privacy without ever warehousing your mailbox data.</p>
+          </div>
+          <a href={registerUrl} class="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-strong">
+            <span>Connect your server</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+
+        <!-- Architecture Flow Diagram -->
+        <div data-reveal class="mt-8 grid items-center gap-4 rounded-2xl border border-line bg-surface-muted/50 p-5 sm:p-6 lg:grid-cols-3">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <div class="flex items-center gap-2.5 text-sm font-semibold text-ink">
+              <Zap size={17} class="text-accent" aria-hidden="true" />
+              <span>Your Users' Browser</span>
+            </div>
+            <p class="mt-2 text-xs leading-5 text-ink-muted">Modern webmail UI for Mail, Drive, Calendar &amp; Contacts on any desktop or mobile device.</p>
+          </div>
+
+          <div class="rounded-xl border border-accent-line bg-accent-soft/60 p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2 text-sm font-semibold text-ink">
+                <Cloud size={17} class="text-accent" aria-hidden="true" />
+                <span>JifoMail Cloud Edge</span>
+              </span>
+              <span class="rounded-full bg-surface px-2 py-0.5 text-[11px] font-semibold text-accent">Stateless</span>
+            </div>
+            <p class="mt-2 text-xs leading-5 text-ink-muted">Multi-region routing, custom hostname TLS, remote image proxy, tracker blocking, and HTML sandboxing.</p>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <div class="flex items-center gap-2.5 text-sm font-semibold text-ink">
+              <KeyRound size={17} class="text-accent" aria-hidden="true" />
+              <span>Your Stalwart Server</span>
+            </div>
+            <p class="mt-2 text-xs leading-5 text-ink-muted">Single source of truth for authentication, quotas, mail delivery, and encrypted data storage.</p>
+          </div>
+        </div>
+
+        <!-- 4 Privacy Pillars -->
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {privacyPillars.map(({ title, description, Icon }, idx) => (
+            <article data-reveal data-reveal-delay={String(idx + 1)} class="home-bento-card rounded-2xl border border-line bg-surface p-6">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <Icon size={20} aria-hidden="true" />
+              </span>
+              <h3 class="mt-5 text-base font-semibold text-ink">{title}</h3>
+              <p class="mt-2 text-sm leading-6 text-ink-muted">{description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <!-- Responsibility split -->
-    <section class="bg-surface">
-      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:items-center">
-        <div><p class="home-eyebrow text-accent">Division of work</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">You run the server. <span class="home-emphasis">We run the webmail.</span></h2><p class="mt-4 text-lg leading-8 text-ink-muted">Keep full control of your mail infrastructure while we take care of the client experience, hosting and updates. JifoMail never changes the mailbox quotas you set in Stalwart.</p><a href={registerUrl} class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-strong">Get started <ArrowRight size={16} /></a></div>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <article class="rounded-2xl border border-line bg-surface p-6"><p class="home-eyebrow text-ink-muted">You and Stalwart</p><ul class="mt-4 space-y-3 text-sm text-ink"><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Mail delivery and storage</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Domains, accounts and identity</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Mailbox quotas and your data</li></ul></article>
-          <article class="rounded-2xl border border-accent-line bg-accent-soft/60 p-6"><p class="home-eyebrow text-accent">JifoMail</p><ul class="mt-4 space-y-3 text-sm text-ink"><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Hosted web client on multiple servers</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Custom hostname and branding</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Regular updates</li></ul></article>
+    <section class="home-surface border-y border-line">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center">
+        <div data-reveal>
+          <p class="home-eyebrow text-accent">Division of work</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">You run the server. <span class="home-emphasis">We run the webmail.</span></h2>
+          <p class="mt-4 text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">Keep full control of your mail infrastructure while we take care of the client experience, hosting and updates. JifoMail never changes the mailbox quotas you set in Stalwart.</p>
+          <a href={registerUrl} class="mt-8 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-strong">
+            <span>Get started</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2" data-reveal data-reveal-delay="1">
+          <article class="home-bento-card rounded-2xl border border-line bg-surface p-6">
+            <p class="home-eyebrow text-ink-muted">You and Stalwart</p>
+            <ul class="mt-4 space-y-3 text-sm text-ink">
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>Mail delivery and storage</span></li>
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>Domains, accounts and identity</span></li>
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>Mailbox quotas and your data</span></li>
+            </ul>
+          </article>
+          <article class="home-bento-card rounded-2xl border border-accent-line bg-accent-soft/60 p-6">
+            <p class="home-eyebrow text-accent">JifoMail</p>
+            <ul class="mt-4 space-y-3 text-sm text-ink">
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>Hosted web client on multiple servers</span></li>
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>Custom hostname and branding</span></li>
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>Regular updates</span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Comparison -->
-    <section id="compare" class="home-surface scroll-mt-20 border-y border-line">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-        <div class="max-w-2xl"><p class="home-eyebrow text-accent">JifoMail or BulwarkMail?</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Two good ways to get <span class="home-emphasis">JMAP webmail.</span></h2><p class="mt-4 text-lg leading-8 text-ink-muted"><a class="font-medium text-accent hover:underline" href="https://bulwarkmail.org/" target="_blank" rel="noopener noreferrer">BulwarkMail</a> is a free, open-source webmail for Stalwart with a rich feature set and deep customisation, for people who want to run it themselves. JifoMail is the managed option: the same protocol and the same server, with the hosting and updates taken off your plate.</p></div>
-        <div class="relative mt-12 overflow-x-auto rounded-2xl border border-line bg-surface">
-          <table class="w-full min-w-[40rem] text-left text-sm"><caption class="sr-only">Comparison of JifoMail and BulwarkMail</caption><thead><tr class="border-b border-line bg-surface-muted text-ink"><th scope="col" class="px-5 py-4 font-semibold"><span class="sr-only">Topic</span></th><th scope="col" class="px-5 py-4 font-semibold text-accent">JifoMail</th><th scope="col" class="px-5 py-4 font-semibold">BulwarkMail</th></tr></thead>
+    <section id="compare" class="scroll-mt-20 bg-surface">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div class="max-w-2xl" data-reveal>
+          <p class="home-eyebrow text-accent">JifoMail or BulwarkMail?</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Two good ways to get <span class="home-emphasis">JMAP webmail.</span></h2>
+          <p class="mt-4 text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">
+            <a class="font-medium text-accent underline-offset-4 hover:underline" href="https://bulwarkmail.org/" target="_blank" rel="noopener noreferrer">BulwarkMail<span class="sr-only"> (opens in new tab)</span></a> is a free, open-source webmail for Stalwart with a rich feature set and deep customisation, for people who want to run it themselves. JifoMail is the managed cloud option: the same server compatibility, with hosting, updates, and built-in privacy protection (remote image proxy and tracking pixel blocking) handled for you.
+          </p>
+        </div>
+        <div data-reveal tabindex="0" role="region" aria-label="Comparison of JifoMail and BulwarkMail" class="relative mt-8 overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="w-full min-w-[40rem] text-left text-sm">
+            <caption class="sr-only">Comparison of JifoMail and BulwarkMail</caption>
+            <thead>
+              <tr class="border-b border-line bg-surface-muted text-ink">
+                <th scope="col" class="px-5 py-4 font-semibold"><span class="sr-only">Topic</span></th>
+                <th scope="col" class="bg-accent-soft/45 px-5 py-4 font-semibold text-accent">JifoMail</th>
+                <th scope="col" class="px-5 py-4 font-semibold">BulwarkMail</th>
+              </tr>
+            </thead>
             <tbody class="divide-y divide-line text-ink">
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">How you get it</th><td class="px-5 py-4">Hosted service, ready to use</td><td class="px-5 py-4">Self-hosted, as a container or static files</td></tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Cost</th><td class="px-5 py-4">Free plan, then from $25 per year for 10 mailboxes</td><td class="px-5 py-4">Free and open source (AGPL-3.0), plus your own hosting and time</td></tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Updates</th><td class="px-5 py-4">We ship them, roughly weekly to monthly</td><td class="px-5 py-4">You apply them</td></tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Availability</th><td class="px-5 py-4">Multiple servers in multiple locations behind a load balancer</td><td class="px-5 py-4">Depends on how you deploy it</td></tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Customisation</th><td class="px-5 py-4">Your name, logo, favicon and own hostname</td><td class="px-5 py-4">Deep: admin console, plugins and per-domain policies</td></tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Apps</th><td class="px-5 py-4">Mail, Drive, Calendar, Contacts</td><td class="px-5 py-4">Mail, Calendar, Contacts, Files</td></tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Languages</th><td class="px-5 py-4">A growing list of interface languages</td><td class="px-5 py-4">33 languages</td></tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Focus</th><td class="px-5 py-4">Stability and everyday ease of use</td><td class="px-5 py-4">Feature breadth and control</td></tr>
-            </tbody></table>
+              {comparisonRows.map(([topic, jifo, bulwark]) => (
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-medium text-ink">{topic}</th>
+                  <td class="bg-accent-soft/20 px-5 py-4">{jifo}</td>
+                  <td class="px-5 py-4 text-ink-muted">{bulwark}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <div class="mt-6 grid gap-4 md:grid-cols-2">
-          <article class="rounded-2xl border border-accent-line bg-accent-soft/60 p-6"><h3 class="text-base font-semibold text-ink">Choose JifoMail if…</h3><ul class="mt-3 space-y-2 text-sm text-ink"><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />You want webmail that is running and kept current without you</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />Your time is better spent on your mail server than on a client</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />You don't want to audit community code on every update</li></ul></article>
-          <article class="rounded-2xl border border-line bg-surface p-6"><h3 class="text-base font-semibold text-ink">Choose BulwarkMail if…</h3><ul class="mt-3 space-y-2 text-sm text-ink"><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />You enjoy running your own stack and want full control</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />You need open source code, plugins or deep per-domain policies</li><li class="flex gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />You want zero subscription fees and can cover hosting yourself</li></ul></article>
+        <div class="mt-6 grid gap-4 md:grid-cols-2" data-reveal>
+          <article class="home-bento-card rounded-2xl border border-accent-line bg-accent-soft/60 p-6">
+            <h3 class="text-base font-semibold text-ink">Choose JifoMail if…</h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-ink">
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>You want webmail that is running and kept current without you</span></li>
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>You need built-in email privacy (remote image proxy and tracking protection)</span></li>
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>Your time is better spent on your mail server than on a client</span></li>
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>You don't want to audit community code on every update</span></li>
+            </ul>
+          </article>
+          <article class="home-bento-card rounded-2xl border border-line bg-surface p-6">
+            <h3 class="text-base font-semibold text-ink">Choose BulwarkMail if…</h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-ink">
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>You enjoy running your own stack and want full control</span></li>
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>You need open source code, plugins or deep per-domain policies</span></li>
+              <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>You want zero subscription fees and can cover hosting yourself</span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Standards -->
-    <section id="standards" class="scroll-mt-20 bg-surface">
-      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-5">
-        <div class="lg:col-span-2"><p class="home-eyebrow text-accent">Open standards</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Built on the specs, <span class="home-emphasis">not shortcuts.</span></h2><p class="mt-4 text-lg leading-8 text-ink-muted">JifoMail follows the <a class="font-medium text-accent hover:underline" href="https://stalw.art/docs/development/rfcs/" target="_blank" rel="noopener noreferrer">Stalwart documentation</a> and the JMAP specifications, so what works against your server is what the standards describe.</p><a href="https://www.rfc-editor.org/" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-strong">Full standards list <ArrowRight size={16} /></a></div>
-        <div class="lg:col-span-3"><p class="home-eyebrow text-ink-muted">Published RFCs</p><ul class="mt-4 flex flex-wrap gap-2">{rfcs.map(([number, title]) => <li><a class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-accent-line hover:text-accent" href={`https://www.rfc-editor.org/rfc/rfc${number}`} target="_blank" rel="noopener noreferrer"><span class="font-mono text-accent">RFC {number}</span>{title}</a></li>)}</ul>
-          <p class="home-eyebrow mt-8 text-ink-muted">Internet-Drafts <span class="font-normal normal-case tracking-normal">(work in progress)</span></p><ul class="mt-4 flex flex-wrap gap-2">{drafts.map(([name, title]) => <li><a class="inline-flex items-center gap-2 rounded-full border border-dashed border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-accent-line hover:text-accent" href={`https://datatracker.ietf.org/doc/${name}/`} target="_blank" rel="noopener noreferrer"><span class="font-mono text-accent">{name}</span>{title}</a></li>)}</ul>
-          <p class="mt-6 text-sm leading-6 text-ink-muted">Calendar and Drive rely on drafts that are still being finalised, so their details may change.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing -->
+    <!-- Pricing summary -->
     <section class="home-surface border-y border-line">
-      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center">
-        <div><p class="home-eyebrow text-accent">Pricing</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Simple plans, <span class="home-emphasis">per 10 mailboxes.</span></h2><p class="mt-4 text-lg leading-8 text-ink-muted">Start free, then grow by blocks of 10 mailboxes. Plans may change over time, so the pricing page always has the current numbers.</p><a href={pricingUrl} class="mt-8 inline-flex items-center gap-2 rounded-md bg-ink-strong px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-hover">See pricing <ArrowRight size={16} /></a></div>
-        <dl class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-          <div class="rounded-2xl border border-line bg-surface p-6"><dt class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Free</dt><dd class="mt-2 text-2xl font-semibold text-ink">5</dd><dd class="mt-1 text-sm text-ink-muted">mailboxes, 1 GB each</dd></div>
-          <div class="rounded-2xl border border-line bg-surface p-6"><dt class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Paid from</dt><dd class="mt-2 text-2xl font-semibold text-ink">$25</dd><dd class="mt-1 text-sm text-ink-muted">per year, per 10 mailboxes</dd></div>
-          <div class="rounded-2xl border border-line bg-surface p-6"><dt class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Up to</dt><dd class="mt-2 text-2xl font-semibold text-ink">50 GB</dd><dd class="mt-1 text-sm text-ink-muted">per mailbox</dd></div>
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center">
+        <div data-reveal>
+          <p class="home-eyebrow text-accent">Pricing</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Simple plans, <span class="home-emphasis">per 10 mailboxes.</span></h2>
+          <p class="mt-4 text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">Start free, then grow by blocks of 10 mailboxes. Upgrade to Pro for remote image proxy and tracking image protection.</p>
+          <a href={pricingUrl} class="group mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cta-bg px-6 py-3 text-sm font-semibold text-cta-text shadow-sm transition-colors hover:bg-cta-hover">
+            <span>See pricing</span>
+            <ArrowRight size={16} class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+        </div>
+        <dl class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3" data-reveal data-reveal-delay="1">
+          <div class="home-bento-card rounded-2xl border border-line bg-surface p-6">
+            <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Free</dt>
+            <dd class="mt-2 text-2xl font-semibold text-ink">5</dd>
+            <dd class="mt-1 text-sm text-ink-muted">mailboxes, 1 GB each</dd>
+          </div>
+          <div class="home-bento-card rounded-2xl border border-accent-line bg-accent-soft/45 p-6">
+            <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Paid from</dt>
+            <dd class="mt-2 text-2xl font-semibold text-ink">$25</dd>
+            <dd class="mt-1 text-sm text-ink-muted">per year, per 10 mailboxes</dd>
+          </div>
+          <div class="home-bento-card rounded-2xl border border-line bg-surface p-6">
+            <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Up to</dt>
+            <dd class="mt-2 text-2xl font-semibold text-ink">50 GB</dd>
+            <dd class="mt-1 text-sm text-ink-muted">per mailbox</dd>
+          </div>
         </dl>
       </div>
     </section>
 
     <!-- Steps -->
     <section class="bg-surface">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-        <div class="max-w-2xl"><p class="home-eyebrow text-accent">Getting started</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Live in <span class="home-emphasis">three steps.</span></h2></div>
-        <ol class="mt-14 grid gap-8 md:grid-cols-3">
-          <li class="relative border-t-2 border-ink-strong pt-6"><span class="font-mono text-sm font-semibold text-accent">01</span><h3 class="mt-3 text-lg font-semibold text-ink">Create your account</h3><p class="mt-2 text-sm leading-6 text-ink-muted">Sign up in a minute and get your own workspace with a ready-to-use hostname.</p></li>
-          <li class="relative border-t-2 border-line pt-6"><span class="font-mono text-sm font-semibold text-accent">02</span><h3 class="mt-3 text-lg font-semibold text-ink">Connect your Stalwart server</h3><p class="mt-2 text-sm leading-6 text-ink-muted">Add your server details once. Your domains and accounts stay where they are.</p></li>
-          <li class="relative border-t-2 border-line pt-6"><span class="font-mono text-sm font-semibold text-accent">03</span><h3 class="mt-3 text-lg font-semibold text-ink">Invite your users</h3><p class="mt-2 text-sm leading-6 text-ink-muted">Optionally point your own hostname at your workspace, then give your team a modern inbox on any device.</p></li>
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div class="max-w-2xl" data-reveal>
+          <p class="home-eyebrow text-accent">Getting started</p>
+          <h2 class="mt-2.5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Live in <span class="home-emphasis">three steps.</span></h2>
+        </div>
+        <ol class="mt-9 grid gap-6 md:grid-cols-3">
+          <li data-reveal data-reveal-delay="1" class="relative border-t-2 border-accent pt-6">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft font-mono text-xs font-semibold text-accent">01</span>
+            <h3 class="mt-4 text-lg font-semibold text-ink">Create your account</h3>
+            <p class="mt-2 text-sm leading-6 text-ink-muted">Sign up in a minute and get your own workspace with a ready-to-use hostname.</p>
+          </li>
+          <li data-reveal data-reveal-delay="2" class="relative border-t-2 border-line pt-6">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-surface-subtle font-mono text-xs font-semibold text-ink">02</span>
+            <h3 class="mt-4 text-lg font-semibold text-ink">Connect your Stalwart server</h3>
+            <p class="mt-2 text-sm leading-6 text-ink-muted">Add your server details once. Your domains and accounts stay where they are.</p>
+          </li>
+          <li data-reveal data-reveal-delay="3" class="relative border-t-2 border-line pt-6">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-surface-subtle font-mono text-xs font-semibold text-ink">03</span>
+            <h3 class="mt-4 text-lg font-semibold text-ink">Invite your users</h3>
+            <p class="mt-2 text-sm leading-6 text-ink-muted">Optionally point your own hostname at your workspace, then give your team a modern inbox on any device.</p>
+          </li>
         </ol>
       </div>
     </section>
 
     <!-- FAQ -->
     <section id="faq" class="home-surface scroll-mt-20 border-t border-line">
-      <div class="mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28">
-        <div class="max-w-2xl"><p class="home-eyebrow text-accent">FAQ</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Questions, <span class="home-emphasis">answered.</span></h2></div>
-        <div class="mt-10 divide-y divide-line border-y border-line">
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">What is JifoMail?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">JifoMail is a hosted webmail client for Stalwart and JMAP. It gives your users Mail, Drive, Calendar and Contacts in the browser. We run the client; you keep your mail server.</div></details>
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">How is JifoMail different from BulwarkMail?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted"><a class="font-medium text-accent hover:underline" href="https://bulwarkmail.org/" target="_blank" rel="noopener noreferrer">BulwarkMail</a> is a free, open-source (AGPL-3.0) webmail for Stalwart that you install and operate yourself, with deep customisation and a wide feature set. JifoMail is a managed service: we host it across multiple servers, ship the updates and keep it running, and we focus on stability and everyday ease of use. Both speak JMAP to Stalwart, and if you enjoy running your own stack, BulwarkMail is a great choice.</div></details>
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">Do I still need my own Stalwart server?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">Yes. JifoMail is the client. <a class="font-medium text-accent hover:underline" href="https://stalw.art/" target="_blank" rel="noopener noreferrer">Stalwart</a> handles mail delivery, storage, accounts and identity, and JifoMail connects to it over JMAP.</div></details>
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">How does JifoMail stay compatible with Stalwart?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">We follow the Stalwart documentation and the JMAP specifications, and we ship updates regularly, roughly weekly to monthly. The exact documents we build on are listed in the standards section above.</div></details>
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">What data do you store?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">We do not store your messages, files, calendars or contacts: they stay on your Stalwart server. We keep only what is needed to run the service: your workspace settings, your mail server address, per-user preferences and last sign-in times. For public Drive share links we also keep a public account key on our servers; it is never sent to the browser.</div></details>
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">Does JifoMail change my mailbox quotas?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">No. Mailbox quotas are set in Stalwart and JifoMail does not touch them. Your plan only sets the maximum storage a mailbox can use on JifoMail.</div></details>
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">Can I use my own domain for webmail?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">Yes. Every workspace comes with a ready-to-use address such as calm-river-3fa9.jifomail.com, and you can point your own hostname at it with a CNAME record.</div></details>
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">How much does it cost?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">The Free plan covers up to 5 mailboxes with 1 GB each. Paid plans are billed yearly per block of 10 mailboxes, starting at $25 per year. <a class="font-medium text-accent hover:underline" href={pricingUrl}>See all plans</a>.</div></details>
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">How often is JifoMail updated?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">Releases ship regularly, roughly weekly to monthly, so you get fixes and improvements without installing or upgrading anything.</div></details>
-          <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">Can I move to a self-hosted client later?<Plus size={18} class="shrink-0 text-ink-muted transition group-open:rotate-45" /></summary><div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">Yes. Your mail stays in your Stalwart server, so you can switch to another JMAP client at any time, including a self-hosted one such as BulwarkMail.</div></details>
+      <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+        <div class="max-w-2xl" data-reveal>
+          <p class="home-eyebrow text-accent">FAQ</p>
+          <h2 class="mt-2.5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Questions, <span class="home-emphasis">answered.</span></h2>
+        </div>
+        <div
+          class="mt-7 divide-y divide-line border-y border-line"
+          data-reveal
+          x-data
+          @toggle.capture="if ($event.target.open) $el.querySelectorAll('details[open]').forEach((d) => { if (d !== $event.target) d.open = false; })"
+        >
+          {faqs.map((item) => (
+            <details name="home-faq" class="group py-3.5">
+              <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-6 rounded-md text-left text-base font-semibold text-ink transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+                <span>{item.q}</span>
+                <Plus size={18} class="shrink-0 text-ink-muted transition-transform duration-200 group-hover:text-accent group-open:rotate-45" aria-hidden="true" />
+              </summary>
+              {item.html ? (
+                <div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted" set:html={item.html} />
+              ) : (
+                <div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">{item.a}</div>
+              )}
+            </details>
+          ))}
         </div>
       </div>
     </section>
 
     <!-- Final CTA -->
-    <section class="bg-inverse">
-      <div class="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24">
+    <section class="relative overflow-hidden bg-inverse">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgb(99_102_241/0.18),transparent_70%)]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 sm:py-16" data-reveal>
         <h2 class="mx-auto max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">Have a Stalwart server? Take the webmail <span class="home-emphasis text-accent-on-inverse">off your plate.</span></h2>
-        <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-ink-on-inverse-muted">Give your users a fast JMAP inbox while you keep owning the server.</p>
-        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"><a href={registerUrl} class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:bg-line sm:w-auto">Get started free <ArrowRight size={16} /></a><a href={loginUrl} class="inline-flex w-full items-center justify-center rounded-md border border-inverse-line px-6 py-3 text-sm font-semibold text-white transition hover:bg-inverse-hover sm:w-auto">Sign in</a></div>
-        <p class="mx-auto mt-14 max-w-3xl text-center text-xs leading-5 text-ink-muted">JifoMail is an independent service. It is not affiliated with, or endorsed by, the Stalwart or BulwarkMail projects. Stalwart, BulwarkMail and other product names are trademarks of their respective owners. Comparisons reflect public information checked in December 2026 and may change.</p>
+        <p class="mx-auto mt-3 max-w-xl text-base leading-7 text-ink-on-inverse-muted">Give your users a fast JMAP inbox while you keep owning the server.</p>
+        <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href={registerUrl} class="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-inverse-cta-bg px-6 py-3 text-sm font-semibold text-inverse-cta-text transition-colors hover:bg-inverse-cta-hover sm:w-auto">
+            <span>Get started free</span>
+            <ArrowRight size={16} class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+          <a href={loginUrl} class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-inverse-line px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-inverse-hover sm:w-auto">
+            Sign in
+          </a>
+        </div>
+        <p class="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-ink-on-inverse-muted">JifoMail is an independent service. It is not affiliated with, or endorsed by, the Stalwart or BulwarkMail projects. Stalwart, BulwarkMail and other product names are trademarks of their respective owners. Comparisons reflect public information checked in December 2026 and may change.</p>
       </div>
     </section>
   </main>
-
 </div>
+
+<script is:inline>
+  (() => {
+    if (
+      typeof window === 'undefined' ||
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    document.documentElement.classList.add('js-reveal');
+    const items = document.querySelectorAll('[data-reveal]');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
+    );
+
+    items.forEach((el) => observer.observe(el));
+  })();
+</script>

@@ -5,13 +5,15 @@
 
 /* Semantic tokens stay dynamic so all marketing utilities follow Starlight's theme. */
 @theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --color-page: #faf9f6;
   --color-surface: #ffffff;
   --color-surface-muted: #f9fafb;
   --color-surface-subtle: #f3f4f6;
-  --color-ink: #111827;
-  --color-ink-muted: #4b5563;
-  --color-ink-on-inverse-muted: #9ca3af;
+  --color-ink: #0f172a;
+  --color-ink-muted: #374151;
+  --color-ink-on-inverse-muted: #e5e7eb;
   --color-line: #e5e7eb;
   --color-line-strong: #d1d5db;
   --color-inverse-line: #374151;
@@ -22,8 +24,14 @@
   --color-accent-on-inverse: #a5b4fc;
   --color-ink-strong: #111827;
   --color-ink-hover: #374151;
+  --color-cta-bg: #111827;
+  --color-cta-hover: #1f2937;
+  --color-cta-text: #ffffff;
   --color-inverse: #030712;
   --color-inverse-hover: #1f2937;
+  --color-inverse-cta-bg: #ffffff;
+  --color-inverse-cta-hover: #e5e7eb;
+  --color-inverse-cta-text: #111827;
 }
 
 :root[data-theme='dark'] {
@@ -32,9 +40,9 @@
   --color-surface: #191d24;
   --color-surface-muted: #202630;
   --color-surface-subtle: #29313d;
-  --color-ink: #f3f4f6;
-  --color-ink-muted: #a1aab8;
-  --color-ink-on-inverse-muted: #9ca3af;
+  --color-ink: #f8fafc;
+  --color-ink-muted: #cbd5e1;
+  --color-ink-on-inverse-muted: #e2e8f0;
   --color-line: #343d4a;
   --color-line-strong: #465263;
   --color-inverse-line: #465263;
@@ -45,12 +53,37 @@
   --color-accent-on-inverse: #c7d2fe;
   --color-ink-strong: #303846;
   --color-ink-hover: #3b4655;
+  --color-cta-bg: #f3f4f6;
+  --color-cta-hover: #ffffff;
+  --color-cta-text: #111827;
   --color-inverse: #090b10;
   --color-inverse-hover: #252c37;
+  --color-inverse-cta-bg: #ffffff;
+  --color-inverse-cta-hover: #e5e7eb;
+  --color-inverse-cta-text: #111827;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-page);
+  color: var(--color-ink);
+}
+
+/* Ensure keyboard focus indicators meet WCAG 2.2 visibility and contrast across light and dark modes. */
+header :is(a, button, select):focus-visible,
+footer :is(a, button):focus-visible,
+.marketing-home :is(a, button, summary, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 [x-cloak] {
@@ -63,14 +96,16 @@
 
 .marketing-home .home-hero-grid {
   background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgb(67 56 202 / 0.08), transparent 70%),
     linear-gradient(to right, rgb(99 102 241 / 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(99 102 241 / 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 100% 100%, 48px 48px, 48px 48px;
   mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 
 :root[data-theme='dark'] .marketing-home .home-hero-grid {
   background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgb(165 180 252 / 0.12), transparent 70%),
     linear-gradient(to right, rgb(165 180 252 / 0.075) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(165 180 252 / 0.075) 1px, transparent 1px);
 }
@@ -84,25 +119,72 @@
 }
 
 .marketing-home .home-emphasis {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
 }
 
 .marketing-home .home-mockup {
-  box-shadow: 0 24px 70px -32px rgb(15 23 42 / 0.32);
+  box-shadow: 0 28px 80px -28px rgb(15 23 42 / 0.28), 0 0 0 1px rgb(15 23 42 / 0.04);
 }
 
 :root[data-theme='dark'] .marketing-home .home-mockup {
-  box-shadow: 0 24px 70px -32px rgb(0 0 0 / 0.8);
+  box-shadow: 0 28px 80px -28px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.06);
 }
+
+.marketing-home .home-glass {
+  background-color: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+:root[data-theme='dark'] .marketing-home .home-glass {
+  background-color: rgb(25 29 36 / 0.72);
+}
+
+.marketing-home .home-bento-card {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.marketing-home .home-bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px -20px rgb(15 23 42 / 0.16);
+}
+
+:root[data-theme='dark'] .marketing-home .home-bento-card:hover {
+  box-shadow: 0 14px 36px -20px rgb(0 0 0 / 0.65);
+}
+
+/* Progressive-enhancement scroll reveal: content stays visible if JS is disabled or reduced-motion is set. */
+html.js-reveal .marketing-home [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal .marketing-home [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js-reveal .marketing-home [data-reveal-delay='1'] { transition-delay: 70ms; }
+html.js-reveal .marketing-home [data-reveal-delay='2'] { transition-delay: 140ms; }
+html.js-reveal .marketing-home [data-reveal-delay='3'] { transition-delay: 210ms; }
+html.js-reveal .marketing-home [data-reveal-delay='4'] { transition-delay: 280ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .marketing-home *,
   .marketing-home *::before,
   .marketing-home *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  html.js-reveal .marketing-home [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

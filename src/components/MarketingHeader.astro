@@ -6,45 +6,80 @@ import BrandIdentity from './BrandIdentity.astro';
 const registerUrl = 'https://dash.jifomail.com/register';
 const loginUrl = 'https://dash.jifomail.com/login';
 const docsUrl = '/getting-started/';
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isPricing = pathname === '/pricing';
 ---
-<header class="sticky top-0 z-50 border-b border-line/80 bg-page/95 text-ink backdrop-blur">
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-      <a href="/" class="text-lg text-ink" aria-label="JifoMail home">
-        <BrandIdentity />
+<header class="sticky top-0 z-50 border-b border-line/80 bg-page/90 text-ink backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a href="/" class="inline-flex min-h-[44px] items-center rounded-md text-lg text-ink" aria-label="JifoMail home">
+      <BrandIdentity />
+    </a>
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+      <a href="/#features" class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink">Features</a>
+      <a href="/#compare" class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink">Compare</a>
+      <a
+        href="/pricing"
+        aria-current={isPricing ? 'page' : undefined}
+        class:list={[
+          'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+          isPricing ? 'bg-surface-subtle text-ink' : 'text-ink-muted hover:bg-surface-subtle hover:text-ink',
+        ]}
+      >
+        Pricing
       </a>
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-        <a href="/#features" class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink">Features</a>
-        <a href="/#compare" class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink">Compare</a>
-        <a href="/pricing" class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink">Pricing</a>
-        <a href={docsUrl} class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink">Documentation</a>
-        <a href="/#faq" class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink">FAQ</a>
-      </nav>
-      <nav class="hidden items-center gap-2 sm:flex" aria-label="Account">
-        <ThemeSelect />
-        <a href={loginUrl} class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink">Sign in</a>
-        <a href={registerUrl} class="rounded-md bg-ink-strong px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-hover">Get started</a>
-      </nav>
-      <div class="sm:hidden" x-data="{ open: false }">
-        <button type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink-muted hover:bg-surface-subtle" aria-label="Toggle navigation" aria-expanded="false" @click="open = !open">
-          <Menu x-show="!open" size={22} />
-          <X x-show="open" size={22} />
-        </button>
-        <div x-cloak x-show="open" x-transition class="absolute inset-x-0 top-16 border-b border-line bg-page p-4 shadow-lg">
-          <nav class="mx-auto flex max-w-6xl flex-col gap-1" aria-label="Mobile navigation">
-            <a @click="open = false" href="/#features" class="rounded-md px-3 py-2 text-sm font-medium hover:bg-surface-subtle">Features</a>
-            <a @click="open = false" href="/#compare" class="rounded-md px-3 py-2 text-sm font-medium hover:bg-surface-subtle">Compare</a>
-            <a @click="open = false" href="/pricing" class="rounded-md px-3 py-2 text-sm font-medium hover:bg-surface-subtle">Pricing</a>
-            <a @click="open = false" href={docsUrl} class="rounded-md px-3 py-2 text-sm font-medium hover:bg-surface-subtle" target="_blank" rel="noreferrer">Documentation</a>
-            <a @click="open = false" href="/#faq" class="rounded-md px-3 py-2 text-sm font-medium hover:bg-surface-subtle">FAQ</a>
-            <div class="mt-2 flex items-center justify-between gap-3 border-t border-line pt-3">
-              <ThemeSelect />
-              <div class="flex flex-1 gap-2">
-              <a href={loginUrl} class="flex-1 rounded-md border border-line px-4 py-2 text-center text-sm font-semibold">Sign in</a>
-                <a href={registerUrl} class="flex-1 rounded-md bg-ink-strong px-4 py-2 text-center text-sm font-semibold text-white">Get started</a>
-              </div>
+      <a href={docsUrl} class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink">Documentation</a>
+      <a href="/#faq" class="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink">FAQ</a>
+    </nav>
+    <div class="hidden items-center gap-2 md:flex">
+      <ThemeSelect />
+      <a href={loginUrl} class="inline-flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink">Sign in</a>
+      <a href={registerUrl} class="inline-flex min-h-[40px] items-center rounded-md bg-cta-bg px-4 py-2 text-sm font-semibold text-cta-text shadow-sm transition-colors hover:bg-cta-hover">Get started</a>
+    </div>
+    <div class="md:hidden" x-data="{ open: false }" @keydown.escape.window="open = false">
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
+        aria-label="Toggle navigation"
+        aria-controls="mobile-navigation"
+        aria-expanded="false"
+        :aria-expanded="open.toString()"
+        @click="open = !open"
+      >
+        <Menu x-show="!open" size={22} aria-hidden="true" />
+        <X x-show="open" x-cloak size={22} aria-hidden="true" />
+      </button>
+      <div
+        id="mobile-navigation"
+        x-cloak
+        x-show="open"
+        x-transition.opacity.duration.150ms
+        class="absolute inset-x-0 top-16 border-b border-line bg-page/98 p-4 shadow-lg backdrop-blur-md"
+      >
+        <nav class="mx-auto flex max-w-6xl flex-col gap-1" aria-label="Mobile navigation">
+          <a @click="open = false" href="/#features" class="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-subtle">Features</a>
+          <a @click="open = false" href="/#compare" class="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-subtle">Compare</a>
+          <a
+            @click="open = false"
+            href="/pricing"
+            aria-current={isPricing ? 'page' : undefined}
+            class:list={[
+              'flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium transition-colors',
+              isPricing ? 'bg-surface-subtle text-ink' : 'text-ink hover:bg-surface-subtle',
+            ]}
+          >
+            Pricing
+          </a>
+          <a @click="open = false" href={docsUrl} class="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-subtle">Documentation</a>
+          <a @click="open = false" href="/#faq" class="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-subtle">FAQ</a>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+            <ThemeSelect />
+            <div class="flex flex-1 gap-2">
+              <a href={loginUrl} class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-md border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle">Sign in</a>
+              <a href={registerUrl} class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-md bg-cta-bg px-4 py-2 text-sm font-semibold text-cta-text transition-colors hover:bg-cta-hover">Get started</a>
             </div>
-          </nav>
-        </div>
+          </div>
+        </nav>
       </div>
     </div>
-  </header>
+  </div>
+</header>

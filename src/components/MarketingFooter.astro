@@ -1,16 +1,23 @@
 ---
+import BrandIdentity from './BrandIdentity.astro';
+
 const registerUrl = 'https://dash.jifomail.com/register';
 const loginUrl = 'https://dash.jifomail.com/login';
 ---
 <footer class="border-t border-line bg-page">
-    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-ink-muted sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-      <p>© {new Date().getFullYear()} JifoMail. Managed JMAP webmail for Stalwart.</p>
-      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Footer navigation">
-        <a href="/pricing" class="transition hover:text-ink">Pricing</a>
-        <a href="/#standards" class="transition hover:text-ink">Standards</a>
-        <a href="/getting-started/" class="transition hover:text-ink">Docs</a>
-        <a href={loginUrl} class="transition hover:text-ink">Sign in</a>
-        <a href={registerUrl} class="transition hover:text-ink">Create account</a>
-      </nav>
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-ink-muted sm:px-6 sm:py-7 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+      <a href="/" class="inline-flex items-center text-base text-ink" aria-label="JifoMail home">
+        <BrandIdentity />
+      </a>
+      <p class="text-sm text-ink-muted">© {new Date().getFullYear()} JifoMail. Managed JMAP webmail for Stalwart.</p>
     </div>
-  </footer>
+    <nav class="flex flex-wrap items-center gap-x-2 gap-y-1" aria-label="Footer navigation">
+      <a href="/pricing" class="inline-flex min-h-[44px] items-center rounded-md px-2.5 py-2 transition-colors hover:text-ink">Pricing</a>
+      <a href="/#privacy" class="inline-flex min-h-[44px] items-center rounded-md px-2.5 py-2 transition-colors hover:text-ink">Privacy</a>
+      <a href="/getting-started/" class="inline-flex min-h-[44px] items-center rounded-md px-2.5 py-2 transition-colors hover:text-ink">Docs</a>
+      <a href={loginUrl} class="inline-flex min-h-[44px] items-center rounded-md px-2.5 py-2 transition-colors hover:text-ink">Sign in</a>
+      <a href={registerUrl} class="inline-flex min-h-[44px] items-center rounded-md px-2.5 py-2 font-medium text-ink transition-colors hover:text-accent">Create account</a>
+    </nav>
+  </div>
+</footer>

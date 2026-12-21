@@ -1,6 +1,6 @@
 ---
 import {
-  ArrowRight, Check, Globe, Link2, Mail, RefreshCw, Server, ShieldCheck,
+  ArrowRight, Check, Globe, Link2, Mail, Minus, Plus, RefreshCw, Server, ShieldCheck,
 } from '@lucide/astro';
 import { pricing } from '../data/pricing';
 
@@ -13,6 +13,7 @@ const perMailboxMonth = (plan: (typeof plans)[number]) => plan.price / Math.max(
 const exampleMailboxes = 25;
 const examplePlan = plans.find((plan) => !isFree(plan) && plan.unit === 'block');
 const exampleBlocks = Math.ceil(exampleMailboxes / Math.max(1, blockSize));
+const paidPlans = plans.filter((plan) => !isFree(plan));
 
 const faqItems = [
   {
@@ -55,24 +56,49 @@ const included = [
 ];
 ---
 <div class="marketing-home bg-page text-ink antialiased">
-  <main>
+  <main id="main-content" tabindex="-1" class="outline-none">
+    <!-- Hero + Plans -->
     <section class="home-surface relative overflow-hidden">
       <div class="home-hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-      <div class="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-24">
+      <div class="relative mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-16">
         <div class="mx-auto max-w-3xl text-center">
-          <p class="home-eyebrow inline-flex items-center gap-2 text-accent"><span class="h-px w-6 bg-accent/60"></span>Pricing<span class="h-px w-6 bg-accent/60"></span></p>
-          <h1 class="mt-6 text-4xl font-semibold tracking-tight text-ink sm:text-6xl sm:leading-[1.05]">Simple pricing, <span class="home-emphasis text-accent">per {blockSize} mailboxes.</span></h1>
-          <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-ink-muted">Start free, then pay {billing} as you grow. Every plan includes Mail, Drive, Calendar and Contacts.</p>
+          <p class="home-eyebrow inline-flex items-center gap-2.5 text-accent">
+            <span class="h-px w-6 bg-accent/60" aria-hidden="true"></span>
+            Pricing
+            <span class="h-px w-6 bg-accent/60" aria-hidden="true"></span>
+          </p>
+          <h1 class="mt-6 text-4xl font-semibold tracking-tight text-ink sm:text-6xl sm:leading-[1.06]">
+            Simple pricing, <span class="home-emphasis text-accent">per {blockSize} mailboxes.</span>
+          </h1>
+          <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">
+            Start free, then pay {billing} as you grow. Every plan includes Mail, Drive, Calendar and Contacts.
+          </p>
         </div>
 
-        <div class="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {plans.map((plan) => {
             const free = isFree(plan);
             const perBlock = plan.unit === 'block';
+            const popular = plan.id === 'pro';
             return (
-              <article id={`plan-${plan.id}`} class="flex scroll-mt-24 flex-col rounded-2xl border border-line bg-surface p-6">
-                <h2 class="text-lg font-semibold text-ink">{plan.name}</h2>
-                <p class="mt-1 min-h-10 text-sm leading-5 text-ink-muted">{plan.tagline}</p>
+              <article
+                id={`plan-${plan.id}`}
+                class:list={[
+                  'flex min-w-0 scroll-mt-24 flex-col rounded-2xl border bg-surface p-5 transition-colors',
+                  popular
+                    ? 'border-accent-line ring-1 ring-accent-line shadow-sm'
+                    : 'border-line hover:border-line-strong',
+                ]}
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-lg font-semibold text-ink">{plan.name}</h2>
+                  {popular && (
+                    <span class="rounded-full border border-accent-line bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
+                      Popular
+                    </span>
+                  )}
+                </div>
+                <p class="mt-1.5 min-h-10 text-sm leading-5 text-ink-muted">{plan.tagline}</p>
                 <p class="mt-6 flex items-baseline gap-1">
                   <span class="text-4xl font-semibold tracking-tight text-ink">{money(plan.price)}</span>
                   {!free && <span class="text-sm text-ink-muted">/ {billing}</span>}
@@ -83,20 +109,105 @@ const included = [
                 <p class="min-h-8 text-xs text-ink-muted">
                   {!free && `About ${symbol}${perMailboxMonth(plan).toFixed(2)} per mailbox per month`}
                 </p>
-                <div class="mt-6 rounded-lg bg-surface-muted px-4 py-3 text-sm text-ink">
+                <div class="mt-5 rounded-xl bg-surface-muted px-4 py-3 text-sm text-ink">
                   <span class="text-2xl font-semibold tracking-tight text-ink">{plan.storageGb}GB</span>
                   <span class="text-ink-muted"> storage limit</span>
                 </div>
                 <ul class="mt-6 space-y-3 text-sm text-ink">
-                  {plan.highlights.map((highlight) => <li class="flex items-start gap-2"><Check size={16} class="mt-0.5 shrink-0 text-accent" />{highlight}</li>)}
+                  {plan.highlights.map((highlight) => (
+                    <li class="flex items-start gap-2">
+                      <Check size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
                 </ul>
                 <div class="mt-auto pt-8">
-                  <a href={registerUrl} class:list={['inline-flex w-full items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold transition', free ? 'bg-ink-strong text-white shadow-sm hover:bg-ink-hover' : 'border border-line bg-surface text-ink hover:bg-surface-muted']}>{free ? 'Start for free' : 'Get started'}</a>
+                  <a
+                    href={registerUrl}
+                    class:list={[
+                      'inline-flex min-h-[44px] w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors',
+                      free || popular
+                        ? 'bg-cta-bg text-cta-text shadow-sm hover:bg-cta-hover'
+                        : 'border border-line bg-surface text-ink hover:bg-surface-subtle',
+                    ]}
+                  >
+                    {free ? 'Start for free' : 'Get started'}
+                  </a>
                 </div>
               </article>
             );
           })}
         </div>
+
+        <!-- Progressive-enhancement Mailbox Cost Estimator (hidden when JS is disabled) -->
+        <div
+          x-cloak
+          x-data={`{ mailboxes: ${blockSize * 2}, blockSize: ${blockSize} }`}
+          class="mx-auto mt-8 max-w-4xl rounded-2xl border border-line bg-surface p-5 shadow-xs sm:p-6"
+        >
+          <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <label for="mailbox-estimator" class="text-base font-semibold text-ink">
+                Estimate your annual cost
+              </label>
+              <p class="mt-0.5 text-sm text-ink-muted">
+                <span class="font-medium text-ink" x-text="Math.ceil(mailboxes / blockSize)"></span>
+                <span x-text="Math.ceil(mailboxes / blockSize) === 1 ? 'block' : 'blocks'"></span> of {blockSize}
+                <span class="text-xs"> · Free covers up to 5 mailboxes</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex min-w-[7.75rem] items-baseline justify-center gap-1.5 rounded-xl border border-accent-line bg-accent-soft/60 px-3.5 py-2 tabular-nums">
+                <span class="text-2xl font-bold tracking-tight text-accent" x-text="mailboxes"></span>
+                <span class="text-xs font-medium text-ink-muted">mailboxes</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink transition-colors hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-40"
+                  aria-label={`Decrease mailboxes by ${blockSize}`}
+                  :disabled="mailboxes <= blockSize"
+                  @click="mailboxes = Math.max(blockSize, mailboxes - blockSize)"
+                >
+                  <Minus size={16} aria-hidden="true" />
+                </button>
+                <input
+                  id="mailbox-estimator"
+                  type="range"
+                  min={blockSize}
+                  max="200"
+                  step={blockSize}
+                  x-model.number="mailboxes"
+                  class="h-2 w-36 cursor-pointer accent-[var(--color-accent)] sm:w-44"
+                />
+                <button
+                  type="button"
+                  class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink transition-colors hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-40"
+                  aria-label={`Increase mailboxes by ${blockSize}`}
+                  :disabled="mailboxes >= 200"
+                  @click="mailboxes = Math.min(200, mailboxes + blockSize)"
+                >
+                  <Plus size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {paidPlans.map((plan) => (
+              <div class:list={[
+                'rounded-xl border px-4 py-3',
+                plan.id === 'pro' ? 'border-accent-line bg-accent-soft/45' : 'border-line bg-surface-muted/60',
+              ]}>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{plan.name}</p>
+                <p class="mt-1 text-lg font-semibold text-ink">
+                  <span x-text={`'${symbol}' + (Math.ceil(mailboxes / blockSize) * ${plan.price}).toLocaleString('en-US')`}></span>
+                  <span class="text-xs font-normal text-ink-muted">/{billing}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <p class="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-ink-muted">
           Prices are in {currency} and billed every {billing}. Plans and prices may change.
           The storage limit applies to the data currently stored in each mailbox, not its Stalwart quota.
@@ -104,56 +215,120 @@ const included = [
       </div>
     </section>
 
+    <!-- Included in every plan -->
     <section class="bg-surface">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div class="max-w-2xl">
           <p class="home-eyebrow text-accent">Every plan</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">The essentials are <span class="home-emphasis">always included.</span></h2>
+          <h2 class="mt-2.5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">The essentials are <span class="home-emphasis">always included.</span></h2>
         </div>
-        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {included.map(({ title, description, Icon }) => (
-            <li class="flex items-start gap-3 rounded-2xl border border-line p-5">
-              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"><Icon size={19} /></span>
-              <div><h3 class="text-sm font-semibold text-ink">{title}</h3><p class="mt-1 text-sm leading-6 text-ink-muted">{description}</p></div>
+            <li class="flex items-start gap-3.5 rounded-2xl border border-line p-5 transition-colors hover:border-line-strong">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <Icon size={19} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 class="text-sm font-semibold text-ink">{title}</h3>
+                <p class="mt-1 text-sm leading-6 text-ink-muted">{description}</p>
+              </div>
             </li>
           ))}
         </ul>
       </div>
     </section>
 
+    <!-- Plan comparison table -->
     <section class="home-surface border-y border-line">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div class="max-w-2xl">
           <p class="home-eyebrow text-accent">Compare plans</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Side by side, <span class="home-emphasis">at a glance.</span></h2>
+          <h2 class="mt-2.5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Side by side, <span class="home-emphasis">at a glance.</span></h2>
         </div>
-        <div class="relative mt-10 overflow-x-auto rounded-2xl border border-line bg-surface">
+        <div tabindex="0" role="region" aria-label="Comparison of JifoMail plans" class="relative mt-8 overflow-x-auto rounded-2xl border border-line bg-surface">
           <table class="w-full min-w-[44rem] text-left text-sm">
             <caption class="sr-only">Comparison of JifoMail plans</caption>
-            <thead><tr class="border-b border-line bg-surface-muted text-ink">
-              <th scope="col" class="px-5 py-4 font-semibold"><span class="sr-only">Feature</span></th>
-              {plans.map((plan) => <th scope="col" class="px-5 py-4 font-semibold">{plan.name}</th>)}
-            </tr></thead>
+            <thead>
+              <tr class="border-b border-line bg-surface-muted text-ink">
+                <th scope="col" class="px-5 py-4 font-semibold"><span class="sr-only">Feature</span></th>
+                {plans.map((plan) => (
+                  <th
+                    scope="col"
+                    class:list={[
+                      'px-5 py-4 font-semibold',
+                      plan.id === 'pro' && 'bg-accent-soft/45 text-accent',
+                    ]}
+                  >
+                    {plan.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
             <tbody class="divide-y divide-line text-ink">
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Price per {billing}</th>{plans.map((plan) => <td class="px-5 py-4">{isFree(plan) ? 'Free' : money(plan.price)}</td>)}</tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Mailboxes</th>{plans.map((plan) => <td class="px-5 py-4">{plan.unit === 'block' ? `Per block of ${plan.mailboxes}` : `Up to ${plan.mailboxes}`}</td>)}</tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Per mailbox per month</th>{plans.map((plan) => <td class="px-5 py-4">{isFree(plan) ? '—' : `About ${symbol}${perMailboxMonth(plan).toFixed(2)}`}</td>)}</tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Mailbox storage limit</th>{plans.map((plan) => <td class="px-5 py-4">{plan.storageGb}GB</td>)}</tr>
-              <tr><th scope="row" class="px-5 py-4 font-medium text-ink">Mail, Drive, Calendar, Contacts</th>{plans.map(() => <td class="px-5 py-4"><Check size={16} class="text-accent" /><span class="sr-only">Included</span></td>)}</tr>
+              <tr>
+                <th scope="row" class="px-5 py-4 font-medium text-ink">Price per {billing}</th>
+                {plans.map((plan) => (
+                  <td class:list={['px-5 py-4', plan.id === 'pro' && 'bg-accent-soft/20 font-medium']}>
+                    {isFree(plan) ? 'Free' : money(plan.price)}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row" class="px-5 py-4 font-medium text-ink">Mailboxes</th>
+                {plans.map((plan) => (
+                  <td class:list={['px-5 py-4', plan.id === 'pro' && 'bg-accent-soft/20']}>
+                    {plan.unit === 'block' ? `Per block of ${plan.mailboxes}` : `Up to ${plan.mailboxes}`}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row" class="px-5 py-4 font-medium text-ink">Per mailbox per month</th>
+                {plans.map((plan) => (
+                  <td class:list={['px-5 py-4', plan.id === 'pro' && 'bg-accent-soft/20']}>
+                    {isFree(plan) ? '—' : `About ${symbol}${perMailboxMonth(plan).toFixed(2)}`}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row" class="px-5 py-4 font-medium text-ink">Mailbox storage limit</th>
+                {plans.map((plan) => (
+                  <td class:list={['px-5 py-4', plan.id === 'pro' && 'bg-accent-soft/20']}>
+                    {plan.storageGb}GB
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row" class="px-5 py-4 font-medium text-ink">Mail, Drive, Calendar, Contacts</th>
+                {plans.map((plan) => (
+                  <td class:list={['px-5 py-4', plan.id === 'pro' && 'bg-accent-soft/20']}>
+                    <Check size={16} class="text-accent" aria-hidden="true" />
+                    <span class="sr-only">Included</span>
+                  </td>
+                ))}
+              </tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
+    <!-- Pricing FAQ -->
     <section id="faq" class="scroll-mt-20 bg-surface">
-      <div class="mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-24">
-        <div class="max-w-2xl"><p class="home-eyebrow text-accent">Pricing FAQ</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">About <span class="home-emphasis">the numbers.</span></h2></div>
-        <div class="mt-10 divide-y divide-line border-y border-line">
+      <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+        <div class="max-w-2xl">
+          <p class="home-eyebrow text-accent">Pricing FAQ</p>
+          <h2 class="mt-2.5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">About <span class="home-emphasis">the numbers.</span></h2>
+        </div>
+        <div
+          class="mt-7 divide-y divide-line border-y border-line"
+          x-data
+          @toggle.capture="if ($event.target.open) $el.querySelectorAll('details[open]').forEach((d) => { if (d !== $event.target) d.open = false; })"
+        >
           {faqItems.map((item) => (
-            <details class="group py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                {item.q}<span class="text-xl font-normal text-ink-muted transition group-open:rotate-45">+</span>
+            <details name="pricing-faq" class="group py-3.5">
+              <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-6 rounded-md text-left text-base font-semibold text-ink transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+                <span>{item.q}</span>
+                <Plus size={18} class="shrink-0 text-ink-muted transition-transform duration-200 group-hover:text-accent group-open:rotate-45" aria-hidden="true" />
               </summary>
               <div class="mt-3 max-w-3xl text-sm leading-7 text-ink-muted">{item.a}</div>
             </details>
@@ -162,13 +337,19 @@ const included = [
       </div>
     </section>
 
+    <!-- Final CTA -->
     <section class="bg-inverse">
-      <div class="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 sm:py-16">
         <h2 class="mx-auto max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">Start free, <span class="home-emphasis text-accent-on-inverse">upgrade when you grow.</span></h2>
-        <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-ink-on-inverse-muted">Connect your Stalwart server and have webmail running in minutes.</p>
-        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href={registerUrl} class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:bg-line sm:w-auto">Get started free <ArrowRight size={16} /></a>
-          <a href={loginUrl} class="inline-flex w-full items-center justify-center rounded-md border border-inverse-line px-6 py-3 text-sm font-semibold text-white transition hover:bg-inverse-hover sm:w-auto">Sign in</a>
+        <p class="mx-auto mt-3 max-w-xl text-base leading-7 text-ink-on-inverse-muted">Connect your Stalwart server and have webmail running in minutes.</p>
+        <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href={registerUrl} class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-inverse-cta-bg px-6 py-3 text-sm font-semibold text-inverse-cta-text transition-colors hover:bg-inverse-cta-hover sm:w-auto">
+            Get started free
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a href={loginUrl} class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-inverse-line px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-inverse-hover sm:w-auto">
+            Sign in
+          </a>
         </div>
       </div>
     </section>
