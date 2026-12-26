@@ -8,7 +8,7 @@ import alpinejs from '@astrojs/alpinejs';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-    site: 'https://docs.jifomail.com',
+    site: 'https://jifomail.com',
     integrations: [
         starlight({
             title: 'JifoMail Help Center',
