@@ -5,7 +5,7 @@
 
 /* Semantic tokens stay dynamic so all marketing utilities follow Starlight's theme. */
 @theme {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --color-page: #faf9f6;
   --color-surface: #ffffff;
