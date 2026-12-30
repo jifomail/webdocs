@@ -36,6 +36,7 @@ export interface PricingConfig {
 // Keyed by D1 plan id. A plan is shown only while D1 returns it as active.
 const taglines: Record<string, string> = {
   free: 'For trying JifoMail or a small team.',
+  lite: 'For small teams and families.',
   starter: 'For small teams and families.',
   pro: 'For teams that care about privacy.',
   promax: 'For heavy mailboxes at scale.',
