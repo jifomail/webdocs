@@ -25,7 +25,6 @@ import {
   freePlan,
   maxStorageGb,
   money,
-  planScope,
   pricing,
   privacyPlan,
   startingPlan,
@@ -35,13 +34,6 @@ const registerUrl = "https://dash.jifomail.com/register";
 const loginUrl = "https://dash.jifomail.com/login";
 const pricingUrl = "/pricing";
 const { billing, blockSize } = pricing;
-// Empty when every plan has the features, so the claim needs no qualifier.
-const on = (...keys: Parameters<typeof planScope>) =>
-  planScope(...keys) === "all plans" ? "" : ` on ${planScope(...keys)}`;
-const domainOn = on("customWebmailDomain");
-const proxyOn = on("imageProxy");
-const trackingOn = on("trackingDetection");
-const privacyOn = on("imageProxy", "trackingDetection");
 
 const apps = [
   {
@@ -51,8 +43,8 @@ const apps = [
     items: [
       "Conversations and labels",
       "Sieve filters & scheduled send",
-      `Remote image proxy${proxyOn}`,
-      `Tracking image protection${trackingOn}`,
+      "Remote image proxy",
+      "Tracking image protection",
     ],
   },
   {
@@ -98,19 +90,19 @@ const privacyPillars = [
   {
     title: "Remote image proxy",
     description:
-      `External images are fetched through JifoMail servers instead of the user’s browser, hiding IP addresses and device fingerprints from senders.${proxyOn && ` Available${proxyOn}.`}`,
+      "External images are fetched through JifoMail servers instead of the user’s browser, hiding IP addresses and device fingerprints from senders.",
     Icon: Globe,
   },
   {
     title: "Tracking image protection",
     description:
-      `Detects and blocks hidden 1×1 tracking pixels and read-receipt beacons so senders cannot silently monitor when or where emails are opened.${trackingOn && ` Available${trackingOn}.`}`,
+      "Detects and blocks hidden 1×1 tracking pixels and read-receipt beacons so senders cannot silently monitor when or where emails are opened.",
     Icon: EyeOff,
   },
   {
     title: "Your domain, your brand",
     description:
-      `Point a custom hostname like mail.yourcompany.com via CNAME${domainOn}, and customise the workspace name, logo, and favicon.`,
+      "Point a custom hostname like mail.yourcompany.com via CNAME, and customise the workspace name, logo, and favicon.",
     Icon: Sparkles,
   },
 ];
@@ -128,7 +120,7 @@ const comparisonRows = [
   ],
   [
     "Privacy protection",
-    `Remote image proxy & tracking pixel blocker${privacyOn}`,
+    "Remote image proxy & tracking pixel blocker",
     "Not included",
   ],
   ["Updates", "We ship them, roughly weekly to monthly", "You apply them"],
@@ -139,7 +131,7 @@ const comparisonRows = [
   ],
   [
     "Customisation",
-    `Your name, logo and favicon; own hostname${domainOn}`,
+    "Your name, logo and favicon; own hostname",
     "Deep: admin console, plugins and per-domain policies",
   ],
   [
@@ -181,7 +173,7 @@ const faqs = [
   },
   {
     q: "Can I use my own domain for webmail?",
-    a: `${domainOn ? "Yes," + domainOn + ". " : "Yes. "}Every workspace comes with a ready-to-use address such as calm-river-3fa9.jifomail.com. You can also point your own hostname at it with a CNAME record.`,
+    a: "Yes. Every workspace comes with a ready-to-use address such as calm-river-3fa9.jifomail.com. You can also point your own hostname at it with a CNAME record.",
   },
   {
     q: "How much does it cost?",
@@ -258,7 +250,7 @@ const faqs = [
               class="h-1.5 w-1.5 rounded-full bg-accent"
               aria-hidden="true"
             ></span>
-            Your own webmail hostname{domainOn}
+            Your own webmail hostname
           </li>
           <li class="inline-flex items-center gap-2">
             <span
@@ -469,7 +461,7 @@ const faqs = [
             </h3>
             <p class="mt-1.5 text-sm leading-6 text-ink-muted">
               Start on a ready-made address, then point your own webmail domain
-              at it with a simple CNAME{domainOn}.
+              at it with a simple CNAME.
             </p>
           </article>
 
@@ -556,10 +548,10 @@ const faqs = [
             Safe rendering of untrusted email HTML
           </li>
           <li class="rounded-full border border-accent-line bg-accent-soft/45 px-3.5 py-1.5 font-medium text-accent">
-            Remote image proxy{proxyOn}
+            Remote image proxy
           </li>
           <li class="rounded-full border border-accent-line bg-accent-soft/45 px-3.5 py-1.5 font-medium text-accent">
-            Tracking image protection{trackingOn}
+            Tracking image protection
           </li>
           <li class="rounded-full border border-line bg-surface px-3.5 py-1.5">
             Multi-language interface
@@ -732,7 +724,7 @@ const faqs = [
                   class="mt-0.5 shrink-0 text-accent"
                   aria-hidden="true"
                 />
-                <span>Branding, plus a custom hostname{domainOn}</span>
+                <span>Branding, plus a custom hostname</span>
               </li>
               <li class="flex items-start gap-2">
                 <Check
@@ -770,7 +762,7 @@ const faqs = [
             and deep customisation, for people who want to run it themselves.
             JifoMail is the managed cloud option: the same server compatibility,
             with hosting, updates, and built-in privacy protection (remote image
-            proxy and tracking pixel blocking{privacyOn}) handled for you.
+            proxy and tracking pixel blocking) handled for you.
           </p>
         </div>
         <div
@@ -837,7 +829,7 @@ const faqs = [
                 />
                 <span>
                   You need built-in email privacy (remote image proxy and
-                  tracking protection{privacyOn})
+                  tracking protection)
                 </span>
               </li>
               <li class="flex items-start gap-2">
@@ -1013,7 +1005,7 @@ const faqs = [
               Invite your users
             </h3>
             <p class="mt-2 text-sm leading-6 text-ink-muted">
-              Optionally point your own hostname at your workspace{domainOn},
+              Optionally point your own hostname at your workspace,
               then give your team a modern inbox on any device.
             </p>
           </li>
