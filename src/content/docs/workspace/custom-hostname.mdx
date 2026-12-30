@@ -3,7 +3,11 @@ title: Use a custom webmail hostname
 description: Point your own domain to the JifoMail webmail address.
 ---
 
+import { planScope } from '../../../data/pricing';
+
 Every workspace has a JifoMail hostname that works without additional DNS setup. You can optionally use a hostname under your own domain, such as `webmail.example.com`.
+
+**Plan availability:** {planScope('customWebmailDomain')}.
 
 You need access to the DNS settings for the domain. If someone else manages your DNS, ask them to create the record for you.
 

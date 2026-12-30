@@ -2,7 +2,7 @@
 import {
   ArrowRight, Check, Globe, Link2, Mail, Minus, Plus, RefreshCw, Server, ShieldCheck,
 } from '@lucide/astro';
-import { comparedFeatures, freePlan, money, paidPlans, pricing, startingPlan } from '../data/pricing';
+import { comparedFeatures, freePlan, money, paidPlans, planScope, pricing, startingPlan } from '../data/pricing';
 
 const registerUrl = 'https://dash.jifomail.com/register';
 const loginUrl = 'https://dash.jifomail.com/login';
@@ -32,7 +32,7 @@ const faqItems = [
   },
   {
     q: 'Do all plans include Mail, Drive, Calendar and Contacts?',
-    a: 'Yes. Every plan includes all the core apps. Higher plans offer higher mailbox storage limits and extra privacy features.',
+    a: `Yes. Every plan includes all the core apps. Higher plans offer higher mailbox storage limits. Image proxy and tracking detection are included on ${planScope('imageProxy', 'trackingDetection')}.`,
   },
   {
     q: `Does the ${freePlan.name} plan expire?`,

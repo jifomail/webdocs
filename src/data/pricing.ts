@@ -39,7 +39,7 @@ const taglines: Record<string, string> = {
   free: 'For trying JifoMail or a small team.',
   lite: 'For small teams and families.',
   starter: 'For small teams and families.',
-  pro: 'For teams that care about privacy.',
+  pro: 'For teams that need more storage.',
   promax: 'For heavy mailboxes at scale.',
 };
 
@@ -121,3 +121,13 @@ export const startingPlan = paidPlans[0];
 export const maxStorageGb = Math.max(...pricing.plans.map((plan) => plan.storageGb));
 /** Cheapest plan with both email privacy features, if any. */
 export const privacyPlan = pricing.plans.find((plan) => plan.imageProxy && plan.trackingDetection);
+
+/** Which plans include all of these features, for use in running text. */
+export function planScope(...keys: (typeof comparedFeatures)[number]['key'][]): string {
+  const having = pricing.plans.filter((plan) => keys.every((key) => plan[key]));
+  if (having.length === pricing.plans.length) return 'all plans';
+  if (having.length === 0) return 'no current plan';
+  if (having.length === paidPlans.length && having.every((plan) => plan.price > 0)) return 'paid plans';
+  const names = new Intl.ListFormat('en').format(having.map((plan) => plan.name));
+  return `the ${names} ${having.length === 1 ? 'plan' : 'plans'}`;
+}

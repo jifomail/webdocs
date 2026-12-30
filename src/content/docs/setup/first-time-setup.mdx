@@ -3,6 +3,8 @@ title: Complete your first-time setup
 description: A step-by-step checklist for preparing your JifoMail workspace before the first user signs in.
 ---
 
+import { planScope } from '../../../data/pricing';
+
 This guide walks workspace owners through the recommended setup sequence. You may need to coordinate with the person who administers your Stalwart mail server and the person who manages your organization's DNS.
 
 ## Before you begin
@@ -42,6 +44,8 @@ The [mail server connection guide](/workspace/connect-mail-server/) explains thi
 ## Step 3: Choose the webmail hostname
 
 Your workspace includes a JifoMail hostname that works without additional DNS configuration. You can keep using it or configure a hostname under your own domain.
+
+**Plan availability:** {planScope('customWebmailDomain')}.
 
 If you choose a custom hostname:
 

@@ -3,9 +3,13 @@ title: Image Proxy
 description: Learn how JifoMail loads remote email images through a proxy to help protect your IP address.
 ---
 
+import { planScope } from '../../../../data/pricing';
+
 Some email messages include images hosted on external websites. When an email client loads one of these images directly, the image host receives a network request from your device. Depending on the information available to that host, the request may reveal your IP address and approximate network location, as well as the time the image was loaded.
 
 JifoMail's **Proxy Images** setting lets remote images load through an image proxy instead of connecting directly to each image host.
+
+**Plan availability:** {planScope('imageProxy')}.
 
 ## How the image proxy helps
 
