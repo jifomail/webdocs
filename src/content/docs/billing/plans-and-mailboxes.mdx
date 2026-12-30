@@ -3,6 +3,8 @@ title: Plans and mailbox capacity
 description: Understand JifoMail plans, mailbox blocks, and per-mailbox storage limits.
 ---
 
+import { freePlan, pricing } from '../../../data/pricing';
+
 JifoMail plans determine how many mailboxes can use your workspace, the maximum storage available to each mailbox in JifoMail, and which additional webmail features are available.
 
 ## Compare plans
@@ -20,19 +22,19 @@ Depending on the selected plan, additional features such as image proxy and trac
 
 ## How mailbox blocks work
 
-The Free plan supports up to **5 mailboxes**. Paid plans are priced in blocks of **10 mailboxes**.
+The {freePlan.name} plan supports up to **{freePlan.mailboxes} mailboxes**. Paid plans are priced in blocks of **{pricing.blockSize} mailboxes**.
 
-For a paid plan, choose the number of mailboxes you need. JifoMail calculates the required blocks by rounding up to the next block of 10.
+For a paid plan, choose the number of mailboxes you need. JifoMail calculates the required blocks by rounding up to the next block of {pricing.blockSize}.
 
 | Mailboxes requested | Blocks | Total capacity |
 | ---: | ---: | ---: |
-| 10 | 1 | 10 |
-| 25 | 3 | 30 |
-| 30 | 3 | 30 |
-| 100 | 10 | 100 |
-| 300 | 30 | 300 |
+| {pricing.blockSize} | 1 | {pricing.blockSize} |
+| {pricing.blockSize * 2.5} | 3 | {pricing.blockSize * 3} |
+| {pricing.blockSize * 3} | 3 | {pricing.blockSize * 3} |
+| {pricing.blockSize * 10} | 10 | {pricing.blockSize * 10} |
+| {pricing.blockSize * 30} | 30 | {pricing.blockSize * 30} |
 
-For example, if your workspace needs 30 mailboxes, select a capacity of 30. The subscription uses three blocks. You do not need to purchase a separate plan for each mailbox.
+For example, if your workspace needs {pricing.blockSize * 3} mailboxes, select a capacity of {pricing.blockSize * 3}. The subscription uses three blocks. You do not need to purchase a separate plan for each mailbox.
 
 The available capacity must be sufficient for the mailboxes already assigned to your workspace. If you want to reduce capacity, first make sure the number of assigned mailboxes will fit within the new limit.
 

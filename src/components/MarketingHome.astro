@@ -21,10 +21,19 @@ import {
   Users,
   Zap,
 } from "@lucide/astro";
+import {
+  freePlan,
+  maxStorageGb,
+  money,
+  pricing,
+  privacyPlan,
+  startingPlan,
+} from "../data/pricing";
 
 const registerUrl = "https://dash.jifomail.com/register";
 const loginUrl = "https://dash.jifomail.com/login";
 const pricingUrl = "/pricing";
+const { billing, blockSize } = pricing;
 
 const apps = [
   {
@@ -106,12 +115,12 @@ const comparisonRows = [
   ],
   [
     "Cost",
-    "Free plan, then from $25 per year for 10 mailboxes",
+    `${freePlan.name} plan, then from ${money(startingPlan.price)} per ${billing} for ${blockSize} mailboxes`,
     "Free and open source (AGPL-3.0), plus your own hosting and time",
   ],
   [
     "Privacy protection",
-    "Remote image proxy & tracking pixel blocker (Pro+)",
+    `Remote image proxy & tracking pixel blocker${privacyPlan ? ` (${privacyPlan.name}+)` : ""}`,
     "Not included",
   ],
   ["Updates", "We ship them, roughly weekly to monthly", "You apply them"],
@@ -168,7 +177,7 @@ const faqs = [
   },
   {
     q: "How much does it cost?",
-    html: `The Free plan covers up to 5 mailboxes with 1 GB each. Paid plans are billed yearly per block of 10 mailboxes, starting at $25 per year. <a class="font-medium text-accent underline-offset-4 hover:underline" href="${pricingUrl}">See all plans</a>.`,
+    html: `The ${freePlan.name} plan covers up to ${freePlan.mailboxes} mailboxes with ${freePlan.storageGb} GB each. Paid plans are billed ${billing}ly per block of ${blockSize} mailboxes, starting at ${money(startingPlan.price)} per ${billing}. <a class="font-medium text-accent underline-offset-4 hover:underline" href="${pricingUrl}">See all plans</a>.`,
   },
   {
     q: "How often is JifoMail updated?",
@@ -234,7 +243,7 @@ const faqs = [
               class="h-1.5 w-1.5 rounded-full bg-accent"
               aria-hidden="true"
             ></span>
-            Free plan for up to 5 mailboxes
+            {freePlan.name} plan for up to {freePlan.mailboxes} mailboxes
           </li>
           <li class="inline-flex items-center gap-2">
             <span
@@ -892,11 +901,11 @@ const faqs = [
         <div data-reveal>
           <p class="home-eyebrow text-accent">Pricing</p>
           <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Simple plans, <span class="home-emphasis">per 10 mailboxes.</span>
+            Simple plans, <span class="home-emphasis">per {blockSize} mailboxes.</span>
           </h2>
           <p class="mt-4 text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">
-            Start free, then grow by blocks of 10 mailboxes. Upgrade to Pro for
-            remote image proxy and tracking image protection.
+            Start free, then grow by blocks of {blockSize} mailboxes.
+            {privacyPlan && ` Upgrade to ${privacyPlan.name} for remote image proxy and tracking image protection.`}
           </p>
           <a
             href={pricingUrl}
@@ -917,25 +926,25 @@ const faqs = [
         >
           <div class="home-bento-card rounded-2xl border border-line bg-surface p-6">
             <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-              Free
+              {freePlan.name}
             </dt>
-            <dd class="mt-2 text-2xl font-semibold text-ink">5</dd>
-            <dd class="mt-1 text-sm text-ink-muted">mailboxes, 1 GB each</dd>
+            <dd class="mt-2 text-2xl font-semibold text-ink">{freePlan.mailboxes}</dd>
+            <dd class="mt-1 text-sm text-ink-muted">mailboxes, {freePlan.storageGb} GB each</dd>
           </div>
           <div class="home-bento-card rounded-2xl border border-accent-line bg-accent-soft/45 p-6">
             <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
               Paid from
             </dt>
-            <dd class="mt-2 text-2xl font-semibold text-ink">$25</dd>
+            <dd class="mt-2 text-2xl font-semibold text-ink">{money(startingPlan.price)}</dd>
             <dd class="mt-1 text-sm text-ink-muted">
-              per year, per 10 mailboxes
+              per {billing}, per {blockSize} mailboxes
             </dd>
           </div>
           <div class="home-bento-card rounded-2xl border border-line bg-surface p-6">
             <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
               Up to
             </dt>
-            <dd class="mt-2 text-2xl font-semibold text-ink">50 GB</dd>
+            <dd class="mt-2 text-2xl font-semibold text-ink">{maxStorageGb} GB</dd>
             <dd class="mt-1 text-sm text-ink-muted">per mailbox</dd>
           </div>
         </dl>

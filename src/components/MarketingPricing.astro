@@ -2,18 +2,16 @@
 import {
   ArrowRight, Check, Globe, Link2, Mail, Minus, Plus, RefreshCw, Server, ShieldCheck,
 } from '@lucide/astro';
-import { pricing } from '../data/pricing';
+import { freePlan, money, paidPlans, pricing, startingPlan } from '../data/pricing';
 
 const registerUrl = 'https://dash.jifomail.com/register';
 const loginUrl = 'https://dash.jifomail.com/login';
 const { plans, symbol, currency, billing, blockSize } = pricing;
-const money = (amount: number) => `${symbol}${Math.round(amount).toLocaleString('en-US')}`;
 const isFree = (plan: (typeof plans)[number]) => plan.price <= 0;
-const perMailboxMonth = (plan: (typeof plans)[number]) => plan.price / Math.max(1, plan.mailboxes) / 12;
+const perMailboxMonth = (plan: (typeof plans)[number]) => plan.price / plan.mailboxes / (billing === 'year' ? 12 : 1);
 const exampleMailboxes = 25;
-const examplePlan = plans.find((plan) => !isFree(plan) && plan.unit === 'block');
-const exampleBlocks = Math.ceil(exampleMailboxes / Math.max(1, blockSize));
-const paidPlans = plans.filter((plan) => !isFree(plan));
+const exampleBlocks = Math.max(startingPlan.minBlocks, Math.ceil(exampleMailboxes / blockSize));
+const exampleAllowed = startingPlan.maxBlocks === null || exampleBlocks <= startingPlan.maxBlocks;
 
 const faqItems = [
   {
@@ -22,7 +20,7 @@ const faqItems = [
   },
   {
     q: `How do blocks of ${blockSize} mailboxes work?`,
-    a: `Paid plans are priced per block of ${blockSize} mailboxes, per ${billing}.${examplePlan ? ` For example, ${exampleMailboxes} mailboxes on ${examplePlan.name} need ${exampleBlocks} blocks, which is ${money(exampleBlocks * examplePlan.price)} per ${billing}.` : ''}`,
+    a: `Paid plans are priced per block of ${blockSize} mailboxes, per ${billing}.${exampleAllowed ? ` For example, ${exampleMailboxes} mailboxes on ${startingPlan.name} need ${exampleBlocks} blocks, which is ${money(exampleBlocks * startingPlan.price)} per ${billing}.` : ''}`,
   },
   {
     q: 'Does JifoMail change my mailbox quotas?',
@@ -30,15 +28,15 @@ const faqItems = [
   },
   {
     q: 'What does the mailbox storage limit mean?',
-    a: 'The storage limit is based on how much data is currently stored in a mailbox, not the quota configured on your Stalwart server. For example, if your server allows a mailbox to use up to 100GB but it currently stores only 1GB, it can still sign in and use the Basic plan with its 5GB storage limit. JifoMail does not provide mailbox storage or change your server-side quota.',
+    a: 'The storage limit is based on how much data is currently stored in a mailbox, not the quota configured on your Stalwart server. For example, if your server allows a mailbox to use up to 100GB but it currently stores only 1GB, it can still sign in and use the ${startingPlan.name} plan with its ${startingPlan.storageGb}GB storage limit. JifoMail does not provide mailbox storage or change your server-side quota.',
   },
   {
     q: 'Do all plans include Mail, Drive, Calendar and Contacts?',
     a: 'Yes. Every plan includes all the core apps. Higher plans offer higher mailbox storage limits and extra privacy features.',
   },
   {
-    q: 'Does the Free plan expire?',
-    a: 'No. The Free plan has no time limit.',
+    q: `Does the ${freePlan.name} plan expire?`,
+    a: `No. The ${freePlan.name} plan has no time limit.`,
   },
   {
     q: 'Can plans and prices change?',
@@ -75,7 +73,10 @@ const included = [
           </p>
         </div>
 
-        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div class:list={[
+          'mt-10 grid gap-4 sm:grid-cols-2',
+          plans.length === 4 ? 'xl:grid-cols-4' : plans.length >= 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : 'lg:grid-cols-3',
+        ]}>
           {plans.map((plan) => {
             const free = isFree(plan);
             const perBlock = plan.unit === 'block';
@@ -148,12 +149,12 @@ const included = [
           <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <label for="mailbox-estimator" class="text-base font-semibold text-ink">
-                Estimate your annual cost
+                Estimate your {billing}ly cost
               </label>
               <p class="mt-0.5 text-sm text-ink-muted">
                 <span class="font-medium text-ink" x-text="Math.ceil(mailboxes / blockSize)"></span>
                 <span x-text="Math.ceil(mailboxes / blockSize) === 1 ? 'block' : 'blocks'"></span> of {blockSize}
-                <span class="text-xs"> · Free covers up to 5 mailboxes</span>
+                <span class="text-xs"> · {freePlan.name} covers up to {freePlan.mailboxes} mailboxes</span>
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
@@ -192,7 +193,7 @@ const included = [
               </div>
             </div>
           </div>
-          <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class:list={['mt-5 grid grid-cols-2 gap-3', paidPlans.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4']}>
             {paidPlans.map((plan) => (
               <div class:list={[
                 'rounded-xl border px-4 py-3',
@@ -200,7 +201,7 @@ const included = [
               ]}>
                 <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{plan.name}</p>
                 <p class="mt-1 text-lg font-semibold text-ink">
-                  <span x-text={`'${symbol}' + (Math.ceil(mailboxes / blockSize) * ${plan.price}).toLocaleString('en-US')`}></span>
+                  <span x-text={`${plan.maxBlocks} !== null && Math.ceil(mailboxes / blockSize) > ${plan.maxBlocks} ? '—' : '${symbol}' + (Math.max(${plan.minBlocks}, Math.ceil(mailboxes / blockSize)) * ${plan.price}).toLocaleString('en-US')`}></span>
                   <span class="text-xs font-normal text-ink-muted">/{billing}</span>
                 </p>
               </div>
