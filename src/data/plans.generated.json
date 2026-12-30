@@ -19,18 +19,18 @@
     }
   },
   {
-    "id": "starter",
+    "id": "lite",
     "name": "Lite",
     "isDefault": false,
     "limits": {
       "customWebmailDomain": true,
-      "imageProxy": false,
-      "trackingDetection": false,
+      "imageProxy": true,
+      "trackingDetection": true,
       "maxStorageSize": 5000000000
     },
     "pricing": {
       "billingInterval": "YEAR",
-      "blockPrice": 20,
+      "blockPrice": 30,
       "blockSize": 10,
       "currency": "USD",
       "minBlocks": 1,
@@ -49,7 +49,7 @@
     },
     "pricing": {
       "billingInterval": "YEAR",
-      "blockPrice": 35,
+      "blockPrice": 50,
       "blockSize": 10,
       "currency": "USD",
       "minBlocks": 1,
@@ -68,7 +68,7 @@
     },
     "pricing": {
       "billingInterval": "YEAR",
-      "blockPrice": 80,
+      "blockPrice": 90,
       "blockSize": 10,
       "currency": "USD",
       "minBlocks": 1,
