@@ -2,7 +2,7 @@
 import {
   ArrowRight, Check, Globe, Link2, Mail, Minus, Plus, RefreshCw, Server, ShieldCheck,
 } from '@lucide/astro';
-import { freePlan, money, paidPlans, pricing, startingPlan } from '../data/pricing';
+import { comparedFeatures, freePlan, money, paidPlans, pricing, startingPlan } from '../data/pricing';
 
 const registerUrl = 'https://dash.jifomail.com/register';
 const loginUrl = 'https://dash.jifomail.com/login';
@@ -44,9 +44,16 @@ const faqItems = [
   },
 ];
 
+const domainPlans = plans.filter((plan) => plan.customWebmailDomain);
+const ownDomain = domainPlans.length === plans.length
+  ? ', plus your own domain through a CNAME record.'
+  : domainPlans.length > 0
+    ? `. Use your own domain through a CNAME record on ${new Intl.ListFormat('en').format(domainPlans.map((plan) => plan.name))}.`
+    : '.';
+
 const included = [
   { title: 'Mail, Drive, Calendar, Contacts', description: 'All core apps, kept in sync live over JMAP.', Icon: Mail },
-  { title: 'Your own webmail hostname', description: 'A ready-made address, plus your own domain through a CNAME record.', Icon: Link2 },
+  { title: 'Your own webmail hostname', description: `A ready-made address${ownDomain}`, Icon: Link2 },
   { title: 'Multiple servers, balanced', description: 'Served from several locations behind a load balancer.', Icon: Globe },
   { title: 'Regular updates', description: 'New releases roughly weekly to monthly, with nothing to install.', Icon: RefreshCw },
   { title: 'Your mail stays on your server', description: 'We do not store your messages, files, calendars or contacts.', Icon: ShieldCheck },
@@ -307,6 +314,21 @@ const included = [
                   </td>
                 ))}
               </tr>
+              {comparedFeatures.map(({ key, label }) => (
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-medium text-ink">{label}</th>
+                  {plans.map((plan) => (
+                    <td class:list={['px-5 py-4', plan.id === 'pro' && 'bg-accent-soft/20']}>
+                      {plan[key] ? (
+                        <Check size={16} class="text-accent" aria-hidden="true" />
+                      ) : (
+                        <Minus size={16} class="text-ink-muted" aria-hidden="true" />
+                      )}
+                      <span class="sr-only">{plan[key] ? 'Included' : 'Not included'}</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

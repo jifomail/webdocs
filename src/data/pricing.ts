@@ -20,6 +20,7 @@ export interface PricingPlan {
   minBlocks: number;
   maxBlocks: number | null;
   storageGb: number;
+  customWebmailDomain: boolean;
   imageProxy: boolean;
   trackingDetection: boolean;
   highlights: string[];
@@ -95,12 +96,20 @@ export const pricing: PricingConfig = {
       minBlocks,
       maxBlocks,
       storageGb: plan.limits.maxStorageSize / 1_000_000_000,
+      customWebmailDomain: plan.limits.customWebmailDomain,
       imageProxy: plan.limits.imageProxy,
       trackingDetection: plan.limits.trackingDetection,
       highlights: highlightsFor(index),
     };
   }),
 };
+
+/** Plan limit flags listed as rows in the "Compare plans" table. */
+export const comparedFeatures = [
+  { key: 'customWebmailDomain', label: 'Use your own domain' },
+  { key: 'imageProxy', label: 'Image proxy' },
+  { key: 'trackingDetection', label: 'Tracking detection' },
+] as const;
 
 export const money = (amount: number) =>
   `${pricing.symbol}${amount.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
