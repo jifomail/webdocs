@@ -3,9 +3,13 @@ title: Block tracking images
 description: Understand email tracking pixels and how JifoMail identifies tracking images.
 ---
 
+import { planScope } from '../../../../data/pricing';
+
 Some senders include tiny or hidden images in HTML email. These are commonly called **tracking pixels** or **web beacons**. When the email client requests the image from an external server, that server may record that the message was opened. Depending on the tracking service and request, it may also collect technical information such as the request time and the network address.
 
 Tracking images are not always visibly apparent in the message. A common example is a transparent image sized at 1 × 1 pixel, but known tracking services can also use images with ordinary dimensions.
+
+**Plan availability:** {planScope('trackingDetection')}.
 
 ## How JifoMail identifies tracking images
 

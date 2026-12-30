@@ -3,6 +3,8 @@ title: Frequently asked questions
 description: Answers to common questions about JifoMail, mail servers, workspaces, and webmail access.
 ---
 
+import { planScope } from '../../../data/pricing';
+
 ## What is JifoMail?
 
 JifoMail is a hosted webmail service that provides web applications for a Stalwart mail server managed by your organization. It brings Mail, Drive, Calendar, and Contacts together in one webmail experience.
@@ -24,6 +26,8 @@ See [Connect your mail server](/workspace/connect-mail-server/).
 ## Can I use my own webmail domain?
 
 Yes. A workspace can use its JifoMail-provided hostname or, if supported in its settings, a custom hostname under your own domain. A custom hostname requires a DNS record and verification. See [Use a custom webmail hostname](/workspace/custom-hostname/).
+
+**Plan availability:** {planScope('customWebmailDomain')}.
 
 ## Does changing the webmail hostname change my email address?
 

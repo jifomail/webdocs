@@ -3,6 +3,8 @@ title: Manage your subscription
 description: Upgrade, downgrade, change mailbox capacity, renew, or cancel a JifoMail subscription.
 ---
 
+import { freePlan } from '../../../data/pricing';
+
 Open **Billing** in your workspace to review your current subscription and manage its plan and mailbox capacity.
 
 ## Upgrade your plan
@@ -39,14 +41,14 @@ The existing expired subscription can be renewed on its current plan only while 
 
 ## Cancel a subscription
 
-Canceling a paid subscription schedules a move to the Free plan at the end of the current billing period. You keep access to your current plan until the displayed end date.
+Canceling a paid subscription schedules a move to the {freePlan.name} plan at the end of the current billing period. You keep access to your current plan until the displayed end date.
 
 1. Open **Billing**.
 2. Select **Cancel subscription**.
 3. Read the confirmation message, including the date your current access ends.
-4. Confirm only if you want the subscription to move to the Free plan.
+4. Confirm only if you want the subscription to move to the {freePlan.name} plan.
 
-The Free plan supports up to 5 mailboxes. If your workspace has more assigned mailboxes than the Free plan allows, remove enough mailboxes before canceling. If the current mailbox count does not fit, the cancellation will not be scheduled and your current subscription will remain unchanged.
+The {freePlan.name} plan supports up to {freePlan.mailboxes} mailboxes. If your workspace has more assigned mailboxes than the {freePlan.name} plan allows, remove enough mailboxes before canceling. If the current mailbox count does not fit, the cancellation will not be scheduled and your current subscription will remain unchanged.
 
 ## Undo a scheduled cancellation
 
