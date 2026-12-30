@@ -47,3 +47,19 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+
+## 💲 Pricing data
+
+Plan names, prices and limits on the site come from the `plans` table in D1. `npm run pricing:sync` reads the active plans through the API worker and writes `src/data/plans.generated.json`. Do not edit that file by hand. The home page, pricing page and billing docs read it through `src/data/pricing.ts`.
+
+```sh
+cp .env.example .env      # set WORKER_URL and API_KEY
+npm run pricing:sync      # update src/data/plans.generated.json
+npm run pricing:check     # only check whether the file differs from D1
+```
+
+After a sync, commit `plans.generated.json` and deploy to publish the change.
+
+- Never commit `.env` or the API key.
+- A new plan appears with a default tagline. Add its own line to `taglines` in `src/data/pricing.ts`.
+- The sync stops without writing if a plan has an unsupported `limits` key, or if plans differ in `currency`, `billingInterval` or `blockSize`.
